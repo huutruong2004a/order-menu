@@ -16,14 +16,16 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IDishAdd, DishAdd>();
+builder.Services.AddScoped<IDishUpdate, DishUpdate>();
+builder.Services.AddScoped<IDishDelete, DishDelete>();
 builder.Services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
 builder.Services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
 
 
 var app = builder.Build();
 app.MapControllerRoute(
-    name: "dish_list",
-    pattern: "{controller=DishList}/{action=Index}/{id?}");
+    name: "dish_index",
+    pattern: "{controller=DishIndex}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "dish_detail",
@@ -32,6 +34,14 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "dish_add",
     pattern: "{controller=DishAdd}/{action=Add}/{id?}");
+
+app.MapControllerRoute(
+    name: "dish_delete",
+    pattern: "{controller=DishDelete}/{action=Delete}/{id?}");
+
+app.MapControllerRoute(
+    name: "dish_update",
+    pattern: "{controller=DishUpdate}/{action=Update}/{id?}");
 
 
 // Configure the HTTP request pipeline.

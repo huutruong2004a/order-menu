@@ -20,7 +20,7 @@ namespace Order_Menu.Controllers
             {
                 return NotFound();
             }
-            return View(dish);
+            return View("~/Views/Dish/DishDetails/Details.cshtml", dish);
         }
     }
 }

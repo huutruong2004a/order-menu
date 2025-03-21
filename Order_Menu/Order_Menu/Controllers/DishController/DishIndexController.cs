@@ -4,11 +4,11 @@ using System.Threading.Tasks;
 
 namespace Order_Menu.Controllers
 {
-    public class DishListController : Controller
+    public class DishIndexController : Controller
     {
         private readonly IDishGetAllAsync _dishGetAllAsync;
 
-        public DishListController(IDishGetAllAsync dishGetAllAsync)
+        public DishIndexController(IDishGetAllAsync dishGetAllAsync)
         {
             _dishGetAllAsync = dishGetAllAsync;
         }
@@ -16,7 +16,7 @@ namespace Order_Menu.Controllers
         public async Task<IActionResult> Index()
         {
             var dishes = await _dishGetAllAsync.GetAllAsync();
-            return View("~/Views/Dish/DishList/Index.cshtml", dishes);
+            return View("~/Views/Dish/DishIndex/Index.cshtml",dishes);
         }
     }
 }
