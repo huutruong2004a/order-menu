@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Order_Menu.Data;
+using Order_Menu.Repositories.DishRepository;
+using Order_Menu.Repositories.Interfaces.DishRepository;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,8 +15,24 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IDishAdd, DishAdd>();
+builder.Services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
+builder.Services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
+
 
 var app = builder.Build();
+app.MapControllerRoute(
+    name: "dish_list",
+    pattern: "{controller=DishList}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "dish_detail",
+    pattern: "{controller=DishDetail}/{action=Details}/{id?}");
+
+app.MapControllerRoute(
+    name: "dish_add",
+    pattern: "{controller=DishAdd}/{action=Add}/{id?}");
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment()) 
@@ -37,10 +55,11 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Dish}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.MapRazorPages()
    .WithStaticAssets();
+
 
 app.Run();
