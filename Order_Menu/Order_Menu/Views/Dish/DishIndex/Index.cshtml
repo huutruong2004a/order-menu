@@ -6,7 +6,7 @@
 <table class="table table-bordered mt-3">
     <thead>
         <tr>
-            <th>ID</th>
+            @* <th>ID</th> *@
             <th>Tên món</th>
             <th>Giá</th>
             <th>Ảnh</th>
@@ -14,6 +14,8 @@
             <th>Danh mục</th>
             <th>Tình trạng</th>
             <th>Best Seller</th>
+            <th>Chức năng</th>
+
         </tr>
     </thead>
     <tbody>
@@ -22,7 +24,7 @@
             @foreach (var dish in Model)
             {
                 <tr>
-                    <td>@dish.Id</td>
+                    @* <td>@dish.Id</td> *@
                     <td>@dish.Name</td>
                     <td>@dish.Price.ToString("C")</td> 
                     <td>
@@ -40,9 +42,10 @@
                     <td>@(dish.IsAvailable ? "Còn hàng" : "Hết hàng")</td>
                     <td>@(dish.IsBestSeller ? "🔥" : "❌")</td>
                      <td> 
-                        <a class="btn btn-warning" asp-controller="Edit" asp-action="Edit" asp-route-id="@dish.Id">Sửa</a> 
-                        <a class="btn btn-danger" asp-controller="Delete" asp-action="Delete" asp-route-id="@dish.Id">Xóa</a> 
-                     </td> 
+                        <a class="btn btn-warning" asp-controller="DishUpdate" asp-action="Update" asp-route-id="@dish.Id">Sửa</a>
+                        <a class="btn btn-danger" asp-controller="DishDelete" asp-action="Delete" asp-route-id="@dish.Id">Xóa</a>
+                        <a class="btn btn-warning" asp-controller="DishDetail" asp-action="Details" asp-route-id="@dish.Id">Chi Tiết</a>
+                    </td> 
                 </tr>
             }
         }

@@ -56,12 +56,10 @@ namespace Order_Menu.Controllers
 
                 await _dishAdd.AddAsync(dish);
 
-                return RedirectToAction("Index", "DishList");
+                return RedirectToAction("Index", "DishIndex");
             }
 
-            return View("~/Views/Dish/DishAdd/Add.cshtml", dish);
+            return View(dish);
         }
-
-
     }
 }

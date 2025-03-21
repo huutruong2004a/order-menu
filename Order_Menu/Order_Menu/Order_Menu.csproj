@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="Controllers\DishController\DishListController.cs" />
+    <None Include="Controllers\DishController\DishIndexController.cs" />
   </ItemGroup>
 
   <ItemGroup>
