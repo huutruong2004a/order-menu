@@ -1,0 +1,20 @@
+﻿using Order_Menu.Repositories.DishRepository;
+using Order_Menu.Repositories.Interfaces.DishRepository;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Order_Menu.Extensions
+{
+    public static class DishCollectionExtensions
+    {
+        public static IServiceCollection DishServices(this IServiceCollection services)
+        {
+            services.AddScoped<IDishAdd, DishAdd>();
+            services.AddScoped<IDishUpdate, DishUpdate>();
+            services.AddScoped<IDishDelete, DishDelete>();
+            services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
+            services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
+
+            return services; 
+        }
+    }
+}
