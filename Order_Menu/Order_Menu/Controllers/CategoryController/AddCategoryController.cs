@@ -4,10 +4,10 @@ using Order_Menu.Models;
 
 namespace Order_Menu.Controllers.CategoryController
 {
-    public class AddController: Controller
+    public class AddCategoryController: Controller
     {
         private readonly ICategoryAddAsync _category;
-        public AddController(ICategoryAddAsync categoryAddAsync)
+        public AddCategoryController(ICategoryAddAsync categoryAddAsync)
         {
             _category = categoryAddAsync;
         }
@@ -22,7 +22,7 @@ namespace Order_Menu.Controllers.CategoryController
             if (ModelState.IsValid)
             {
                 await _category.AddAsync(category);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Index", "Category");
             }
             return View("~/Views/Category/Add.cshtml", category);
         }

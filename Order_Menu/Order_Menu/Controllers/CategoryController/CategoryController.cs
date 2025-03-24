@@ -6,10 +6,10 @@ using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 
 namespace Order_Menu.Controllers.CategoryController
 {
-    public class IndexController: Controller
+    public class CategoryController: Controller
     {
         private readonly ICategoryGetAllAsync _category;
-        public IndexController(ICategoryGetAllAsync categoryGetAllAsync)
+        public CategoryController(ICategoryGetAllAsync categoryGetAllAsync)
         {
             _category = categoryGetAllAsync;
         }
