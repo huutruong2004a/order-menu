@@ -11,6 +11,9 @@ namespace Order_Menu.Extensions
         {
             services.AddScoped<ICategoryGetAllAsync, CategoryGetAllAsync>();
             services.AddScoped<ICategoryAddAsync, CategoryAddAsync>();
+            services.AddScoped<ICategoryGetByIdAsync, CategoryGetByIdAsync>();
+            services.AddScoped<ICategoryDeleteAsync, CategoryDeleteAsync>(); 
+            services.AddScoped<ICategoryUpdateAsync, CategoryUpdateAsync>();
 
             return services;
         }

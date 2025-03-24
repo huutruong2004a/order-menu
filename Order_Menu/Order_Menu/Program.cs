@@ -45,13 +45,27 @@ app.MapControllerRoute(
 
 app.MapControllerRoute(
     name: "category_index",
-    pattern: "Category/Index",
-    defaults: new { controller = "Index", action = "Index" }); ;
+    pattern: "{controller=Category}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "category_add",
     pattern: "Category/Add",
-    defaults: new { controller = "Add", action = "Add" }); ;
+    defaults: new { controller = "AddCategory", action = "Add" });
+
+app.MapControllerRoute(
+    name: "category_Delete",
+    pattern: "Category/Delete/{id?}",
+    defaults: new { controller = "DeleteCategory", action = "Delete" });
+
+app.MapControllerRoute(
+    name: "category_Display",
+    pattern: "Category/Display/{id?}",
+    defaults: new { controller = "DisplayCategory", action = "Display" });
+
+app.MapControllerRoute(
+    name: "category_Update",
+    pattern: "Category/Update/{id?}",
+    defaults: new { controller = "UpdateCategory", action = "Update" });
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment()) 
