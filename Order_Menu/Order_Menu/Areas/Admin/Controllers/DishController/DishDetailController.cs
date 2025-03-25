@@ -1,9 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Order_Menu.Models;
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using System.Threading.Tasks;
 
-namespace Order_Menu.Controllers
+namespace Order_Menu.Areas.Admin.Controllers.DishController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class DishDetailController : Controller
     {
         private readonly IDishGetByIdAsync _dishGetByIdAsync;
@@ -20,7 +24,7 @@ namespace Order_Menu.Controllers
             {
                 return NotFound();
             }
-            return View("~/Views/Dish/DishDetails/Details.cshtml", dish);
+            return View("~/Areas/Admin/Views/Dish/DishDetails/Details.cshtml", dish);
         }
     }
 }

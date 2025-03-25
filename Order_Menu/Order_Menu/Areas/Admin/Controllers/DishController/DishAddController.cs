@@ -8,9 +8,12 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Order_Menu.Data;
+using Microsoft.AspNetCore.Authorization;
 
-namespace Order_Menu.Controllers
+namespace Order_Menu.Areas.Admin.Controllers.DishController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class DishAddController : Controller
     {
         private readonly IDishAdd _dishAdd;
@@ -26,7 +29,7 @@ namespace Order_Menu.Controllers
         {
             var categories = _context.Categories.ToList(); 
             ViewBag.Categories = new SelectList(categories, "Id", "Name");
-            return View("~/Views/Dish/DishAdd/Add.cshtml");
+            return View("~/Areas/Admin/Views/Dish/DishAdd/Add.cshtml");
         }
 
         [HttpPost]

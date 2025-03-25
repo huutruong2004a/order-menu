@@ -1,13 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Order_Menu.Models;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 
-namespace Order_Menu.Controllers.CategoryController
+namespace Order_Menu.Areas.Admin.Controllers.CategoryController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class DeleteCategoryController :Controller
     {
         private readonly ICategoryDeleteAsync _category;
         private readonly ICategoryGetByIdAsync _GetID;
-        private const string PATH = "~/Views/Category/";
+        private const string PATH = "~/Areas/Admin/Views/Category/";
 
         public DeleteCategoryController(ICategoryDeleteAsync categoryAddAsync, ICategoryGetByIdAsync getID)
         {
