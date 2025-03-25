@@ -1,9 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Order_Menu.Models;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 
-namespace Order_Menu.Controllers.CategoryController
+namespace Order_Menu.Areas.Admin.Controllers.CategoryController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class UpdateCategoryController:Controller
     {
         private readonly ICategoryUpdateAsync _category;
@@ -20,7 +23,7 @@ namespace Order_Menu.Controllers.CategoryController
             {
                 return NotFound();
             }
-            return View("~/Views/Category/Update.cshtml",category);
+            return View("~/Areas/Admin/Views/Category/Update.cshtml", category);
         }
 
         [HttpPost]

@@ -1,11 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 using Order_Menu.Models;
+using Microsoft.AspNetCore.Authorization;
 
-namespace Order_Menu.Controllers.CategoryController
+namespace Order_Menu.Areas.Admin.Controllers.CategoryController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class AddCategoryController: Controller
     {
+
         private readonly ICategoryAddAsync _category;
         public AddCategoryController(ICategoryAddAsync categoryAddAsync)
         {
@@ -13,7 +17,7 @@ namespace Order_Menu.Controllers.CategoryController
         }
         public IActionResult Add()
         {
-            return View("~/Views/Category/Add.cshtml");
+            return View("~/Areas/Admin/Views/Category/Add.cshtml");
         }
 
         [HttpPost]
@@ -24,7 +28,7 @@ namespace Order_Menu.Controllers.CategoryController
                 await _category.AddAsync(category);
                 return RedirectToAction("Index", "Category");
             }
-            return View("~/Views/Category/Add.cshtml", category);
+            return View("~/Areas/Admin/Views/Category/Add.cshtml", category);
         }
     }
 }

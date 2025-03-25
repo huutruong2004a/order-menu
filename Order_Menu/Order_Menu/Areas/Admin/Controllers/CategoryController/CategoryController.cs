@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Order_Menu.Models;
 using Order_Menu.Repositories.Implementations.CategoryRepository;
 
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 
-namespace Order_Menu.Controllers.CategoryController
+namespace Order_Menu.Areas.Admin.Controllers.CategoryController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class CategoryController: Controller
     {
         private readonly ICategoryGetAllAsync _category;
@@ -16,7 +20,7 @@ namespace Order_Menu.Controllers.CategoryController
         public async Task<IActionResult> Index()
         {
             var categories = await _category.GetAllAsync();
-            return View("~/Views/Category/Index.cshtml",categories);
+            return View("~/Areas/Admin/Views/Category/Index.cshtml", categories);
         }
     }
 }

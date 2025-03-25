@@ -8,9 +8,12 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Order_Menu.Data;
+using Microsoft.AspNetCore.Authorization;
 
-namespace Order_Menu.Controllers
+namespace Order_Menu.Areas.Admin.Controllers.DishController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class DishUpdateController : Controller
     {
         private readonly IDishUpdate _dishUpdate;
@@ -30,7 +33,7 @@ namespace Order_Menu.Controllers
             if (dish == null) return NotFound();
 
             ViewBag.Categories = new SelectList(_context.Categories, "Id", "Name");
-            return View("~/Views/Dish/DishUpdate/Update.cshtml", dish);
+            return View("~/Areas/Admin/Views/Dish/DishUpdate/Update.cshtml", dish);
         }
 
         [HttpPost]
