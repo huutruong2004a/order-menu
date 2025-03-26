@@ -101,36 +101,23 @@ app.MapControllerRoute(
     defaults: new { controller = "UpdateCategory", action = "Update" });
 
 app.MapControllerRoute(
-    name: "Account_index",
-    pattern: "{area:exists}/Account/Index/{id.user?}",
-    defaults: new { controller = "AccountIndex", action = "Index" });
+    name: "account_index",
+    pattern: "{area:exists}/{controller=Account}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "Account_EditRole",
     pattern: "{area:exists}/Account/EditRole/{id.user?}",
-    defaults: new { controller = "AccountEditRole", action = "EditRole" });
+    defaults: new { controller = "EditRoleAccount", action = "EditRole" });
 
 app.MapControllerRoute(
     name: "Account_Delete",
     pattern: "{area:exists}/Account/Delete/{id?}",
-    defaults: new { controller = "AccountDelete", action = "Delete" });
+    defaults: new { controller = "DeleteAccount", action = "Delete" });
 
 app.MapControllerRoute(
     name: "Account_Create",
     pattern: "{area:exists}/Account/Create/{id?}",
-    defaults: new { controller = "AccountCreate", action = "Create" });
-
-/*app.MapControllerRoute(
-    name: "Account_index",
-    pattern: "{area:exists}/{controller=AccountIndex}/{action=Index}/{id.user?}");
-
-app.MapControllerRoute(
-    name: "Account_index",
-    pattern: "{area:exists}/{controller=AccountIndex}/{action=Index}/{id.user?}");
-
-app.MapControllerRoute(
-    name: "Account_index",
-    pattern: "{area:exists}/{controller=AccountIndex}/{action=Index}/{id.user?}");*/
+    defaults: new { controller = "CreateAccount", action = "Create" });
 
 app.MapControllerRoute(
     name: "default",

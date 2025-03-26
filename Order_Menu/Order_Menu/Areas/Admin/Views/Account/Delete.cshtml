@@ -17,14 +17,14 @@
 
 @if (Model.Role != "Admin")
 {
-    <form asp-controller="AccountDelete" asp-action="DeleteConfirmed" method="post" enctype="multipart/form-data">
+    <form asp-controller="DeleteAccount" asp-action="DeleteConfirmed" method="post" enctype="multipart/form-data">
         <input type="hidden" name="id" value="@Model.Id" />
         <button type="submit" class="btn btn-danger">Xóa</button>
-        <a asp-controller="AccountIndex" asp-action="Index" class="btn btn-secondary">Hủy</a>
+        <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">Hủy</a>
     </form>
 }
 else
 {
     <div class="alert alert-warning">Bạn không thể xóa tài khoản có quyền Admin.</div>
-    <a asp-controller="AccountIndex" asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">Quay lại</a>
 }

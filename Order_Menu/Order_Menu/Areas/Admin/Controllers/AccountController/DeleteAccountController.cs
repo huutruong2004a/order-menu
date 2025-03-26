@@ -7,12 +7,12 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
 {
     [Area("Admin")]
     [Authorize(Roles = SD.Role_Admin)]
-    public class AccountDeleteController : Controller
+    public class DeleteAccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private const string PATH = "~/Areas/Admin/Views/Account/";
-        public AccountDeleteController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public DeleteAccountController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -54,14 +54,14 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 if (roles.Contains("Admin"))
                 {
                     ModelState.AddModelError("", "Không thể xóa tài khoản có quyền Admin!");
-                    return RedirectToAction("Index", "AccountIndex"); // Hoặc quay lại trang danh sách tài khoản
+                    return RedirectToAction("Index", "Account"); // Hoặc quay lại trang danh sách tài khoản
                 }
 
                 // Nếu không phải Admin, thực hiện xóa
                 var result = await _userManager.DeleteAsync(user);
                 if (result.Succeeded)
                 {
-                    return RedirectToAction("Index", "AccountIndex");
+                    return RedirectToAction("Index", "Account");
                 }
 
                 // Xử lý lỗi nếu xóa không thành công
@@ -72,7 +72,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 return View("Delete", new Account { Id = id, Email = user.Email });
             }
 
-            return RedirectToAction("Index","AccountIndex");
+            return RedirectToAction("Index","Account");
         }
     }
 }

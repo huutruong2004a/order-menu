@@ -9,12 +9,12 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
 {
     [Area("Admin")]
     [Authorize(Roles = SD.Role_Admin)]
-    public class AccountEditRoleController : Controller
+    public class EditRoleAccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private const string PATH = "~/Areas/Admin/Views/Account/";
-        public AccountEditRoleController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public EditRoleAccountController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -61,7 +61,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 await _userManager.UpdateSecurityStampAsync(user); // Invalidates security stamp, buộc đăng xuất trên các thiết bị
             }
 
-            return RedirectToAction("Index", "AccountIndex");
+            return RedirectToAction("Index", "Account");
         }
     }
 }

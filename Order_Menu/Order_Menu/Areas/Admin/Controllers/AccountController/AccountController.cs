@@ -8,13 +8,13 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
 {
     [Area("Admin")]
     [Authorize(Roles = SD.Role_Admin)]
-    public class AccountIndexController : Controller
+    public class AccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private const string PATH = "~/Areas/Admin/Views/Account/";
 
-        public AccountIndexController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AccountController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -30,7 +30,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 var roles = await _userManager.GetRolesAsync(user);
                 model.Add(new Account { Id = user.Id, Email = user.Email, Role = roles.FirstOrDefault() ?? "User" });
             }
-            return View("~/Areas/Admin/Views/Account/Index.cshtml", model);
+            return View(PATH + "Index.cshtml", model);
         }
     }
 }

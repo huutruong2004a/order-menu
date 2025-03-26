@@ -5,8 +5,8 @@
 
 <h2>Quản lý tài khoản</h2>
 
-@* <a asp-action="Create" class="btn btn-primary">Create Account</a>
- *@
+<a asp-controller="CreateAccount" asp-action="Create" class="btn btn-primary">Create Account</a>
+
 <table class="table mt-3">
     <thead>
         <tr>
@@ -22,8 +22,8 @@
                 <td>@user.Email</td>
                 <td>@user.Role</td>
                 <td>
-                    <a asp-controller="AccountEditRole" asp-action="EditRole" asp-route-id="@user.Id" class="btn btn-warning">Edit</a>
-                    <a asp-controller="AccountDelete" asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger">Delete</a>
+                    <a asp-controller="EditRoleAccount" asp-action="EditRole" asp-route-id="@user.Id" class="btn btn-warning">Edit</a>
+                    <a asp-controller="DeleteAccount" asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger">Delete</a>
                 </td>
             </tr>
         }

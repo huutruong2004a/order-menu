@@ -4,7 +4,9 @@ namespace Order_Menu.Models
 {
     public class Account
     {
-        public required string Id { get; set; } // Id từ IdentityUser
+        [Required]
+        public string Id { get; set; } = Guid.NewGuid().ToString();
+
 
         [Required]
         [EmailAddress]
@@ -18,5 +20,7 @@ namespace Order_Menu.Models
         public string ConfirmPassword { get; set; }
         [Required]
         public string Role { get; set; } // Vai trò của tài khoản
+        [Required]
+        public string? Name { get; set; }
     }
 }
