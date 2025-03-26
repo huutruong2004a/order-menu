@@ -29,7 +29,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             var userRoles = await _userManager.GetRolesAsync(user);
 
             ViewBag.Roles = roles;
-            return View(new Account { Id = user.Id, Email = user.Email, Role = userRoles.FirstOrDefault() ?? "User" });
+            return View(PATH+"EditRole.cshtml",new Account { Id = user.Id, Email = user.Email, Role = userRoles.FirstOrDefault() ?? "User"});
         }
 
         [HttpPost]
@@ -61,7 +61,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 await _userManager.UpdateSecurityStampAsync(user); // Invalidates security stamp, buộc đăng xuất trên các thiết bị
             }
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", "AccountIndex");
         }
     }
 }

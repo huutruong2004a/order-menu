@@ -54,14 +54,14 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 if (roles.Contains("Admin"))
                 {
                     ModelState.AddModelError("", "Không thể xóa tài khoản có quyền Admin!");
-                    return RedirectToAction("Index"); // Hoặc quay lại trang danh sách tài khoản
+                    return RedirectToAction("Index", "AccountIndex"); // Hoặc quay lại trang danh sách tài khoản
                 }
 
                 // Nếu không phải Admin, thực hiện xóa
                 var result = await _userManager.DeleteAsync(user);
                 if (result.Succeeded)
                 {
-                    return RedirectToAction("Index");
+                    return RedirectToAction("Index", "AccountIndex");
                 }
 
                 // Xử lý lỗi nếu xóa không thành công
@@ -72,7 +72,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 return View("Delete", new Account { Id = id, Email = user.Email });
             }
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Index","AccountIndex");
         }
     }
 }
