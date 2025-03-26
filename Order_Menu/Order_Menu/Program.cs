@@ -115,6 +115,11 @@ app.MapControllerRoute(
     pattern: "{area:exists}/Account/Delete/{id?}",
     defaults: new { controller = "AccountDelete", action = "Delete" });
 
+app.MapControllerRoute(
+    name: "Account_Create",
+    pattern: "{area:exists}/Account/Create/{id?}",
+    defaults: new { controller = "AccountCreate", action = "Create" });
+
 /*app.MapControllerRoute(
     name: "Account_index",
     pattern: "{area:exists}/{controller=AccountIndex}/{action=Index}/{id.user?}");
