@@ -28,7 +28,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             foreach (var user in users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                model.Add(new Account { Id = user.Id, Email = user.Email, Role = roles.FirstOrDefault() ?? "User" });
+                model.Add(new Account { Name = user.Name, Id = user.Id, Email = user.Email, Role = roles.FirstOrDefault() ?? "User" });
             }
             return View(PATH + "Index.cshtml", model);
         }
