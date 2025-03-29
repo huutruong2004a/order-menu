@@ -28,7 +28,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
         public async Task<IActionResult> Create()
         {
             var roles = await _roleManager.Roles.ToListAsync();
-            ViewBag.Roles = new SelectList(roles, "Name", "Name"); 
+            ViewBag.Roles = new SelectList(roles, "Name", "Name");
             return View(PATH + "Create.cshtml", new Account());
         }
 
@@ -36,54 +36,61 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
         public async Task<IActionResult> Create(Account model)
         {
 
-
-            if (ModelState.IsValid)
+            // Kiểm tra ModelState trước
+            if (!ModelState.IsValid)
             {
-                var existingUser = await _userManager.FindByEmailAsync(model.Email);
-                if (existingUser != null)
-                {
-                    ModelState.AddModelError("", "Email này đã tồn tại!");
-                    return View(PATH + "Create.cshtml", model);
-                }
-
-                var user = new ApplicationUser
-                {
-                    Id = model.Id,
-                    Name = model.Name,
-                    UserName = model.Email,
-                    Email = model.Email
-                };
-
-                var result = await _userManager.CreateAsync(user, model.Password);
-
-                if (result.Succeeded)
-                {
-                    if (!string.IsNullOrEmpty(model.Role) && await _roleManager.RoleExistsAsync(model.Role))
-                    {
-                        var roleResult = await _userManager.AddToRoleAsync(user, model.Role);
-                        if (!roleResult.Succeeded)
-                        {
-                            ModelState.AddModelError("", "Lỗi khi gán quyền!");
-                            return View(PATH + "Create.cshtml", model);
-                        }
-                    }
-
-                    return RedirectToAction("Index", "Account");
-                }
-                else
-                {
-                    foreach (var error in result.Errors)
-                    {
-                        ModelState.AddModelError("", error.Description);
-                    }
-                }
+                var roles = await _roleManager.Roles.ToListAsync();
+                ViewBag.Roles = new SelectList(roles, "Name", "Name");
+                return View(PATH + "Create.cshtml", model);
             }
 
-            // Load lại danh sách Role nếu có lỗi
-            ViewBag.Roles = new SelectList(_roleManager.Roles, "Name", "Name");
+            var existingUser = await _userManager.FindByEmailAsync(model.Email);
+            if (existingUser != null)
+            {
+                ModelState.AddModelError("", "Email này đã tồn tại!");
+                var roles = await _roleManager.Roles.ToListAsync();
+                ViewBag.Roles = new SelectList(roles, "Name", "Name");
+                return View(PATH + "Create.cshtml", model);
+            }
 
-            return View(PATH + "Create.cshtml", model);
+            var user = new ApplicationUser
+            {
+                Id = model.Id,
+                Name = model.Name,
+                UserName = model.Email,
+                Email = model.Email
+            };
+
+            var result = await _userManager.CreateAsync(user, model.Password);
+
+            if (result.Succeeded)
+            {
+                if (!string.IsNullOrEmpty(model.Role) && await _roleManager.RoleExistsAsync(model.Role))
+                {
+                    var roleResult = await _userManager.AddToRoleAsync(user, model.Role);
+                    if (!roleResult.Succeeded)
+                    {
+                        ModelState.AddModelError("", "Lỗi khi gán quyền!");
+                        var roles = await _roleManager.Roles.ToListAsync();
+                        ViewBag.Roles = new SelectList(roles, "Name", "Name");
+                        return View(PATH + "Create.cshtml", model);
+                    }
+                }
+
+                TempData["SuccessMessage"] = "Tạo tài khoản thành công!";
+                return RedirectToAction("Index", "Account");
+            }
+            else
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
+                var roles = await _roleManager.Roles.ToListAsync();
+                ViewBag.Roles = new SelectList(roles, "Name", "Name");
+                return View(PATH + "Create.cshtml", model);
+            }
+
         }
-
     }
 }

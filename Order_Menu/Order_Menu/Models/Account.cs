@@ -4,23 +4,18 @@ namespace Order_Menu.Models
 {
     public class Account
     {
+        
         [Required]
         public string Id { get; set; } = Guid.NewGuid().ToString();
-
-
-        [Required]
-        [EmailAddress]
         public string Email { get; set; }
-        [Required]
-        public string Password { get; set; } // Vai trò của tài khoản
-
-        [Required]
-        [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "Mật khẩu xác nhận không trùng khớp.")]
-        public string ConfirmPassword { get; set; }
-        [Required]
-        public string Role { get; set; } // Vai trò của tài khoản
-        [Required]     
         public string Name { get; set; }
+        public string Role { get; set; }
+
+        [RegularExpression(@"^(?=.*[A-Z])(?=.*[!@#$%^&*]).{6,}$",
+            ErrorMessage = "Mật khẩu phải chứa ít nhất một ký tự in hoa và một ký tự đặc biệt (!@#$%^&*).")]
+        public string Password { get; set; }
+
+        [Compare("Password", ErrorMessage = "Mật khẩu xác nhận không khớp.")]
+        public string ConfirmPassword { get; set; }
     }
 }
