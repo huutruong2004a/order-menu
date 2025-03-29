@@ -60,7 +60,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             if (!ModelState.IsValid)
             {
                 ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
-                return View(model);
+                return View(PATH + "EditRole.cshtml",model);
             }
 
             var user = await _userManager.FindByIdAsync(model.Id);
@@ -82,7 +82,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             }
 
             // Update FullName (assuming IdentityUser has this property)
-            user.Name = model.Name; // Adjust based on your implementation
+            user.Name = model.Name; 
 
             // Update Password if provided
             if (!string.IsNullOrEmpty(model.Password))
@@ -96,7 +96,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                         ModelState.AddModelError(string.Empty, error.Description);
                     }
                     ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
-                    return View(model);
+                    return View(PATH + "EditRole.cshtml",model);
                 }
             }
 

@@ -5,6 +5,13 @@
 
 <h2>Chỉnh sửa vai trò cho @Model.Email</h2>
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
 <form asp-controller="EditRoleAccount" asp-action="EditRole" method="post">
     <input type="hidden" asp-for="Id" />
 
@@ -45,6 +52,14 @@
     <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
     <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">Hủy</a>
 </form>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $.validator.setDefaults({
+                ignore: []
+            });
+        });
+    </script>
 }
