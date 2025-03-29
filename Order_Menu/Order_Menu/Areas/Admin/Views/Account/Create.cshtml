@@ -9,7 +9,7 @@
 <form asp-controller="CreateAccount" asp-action="Create" method="post" enctype="multipart/form-data">
     <input type="hidden" asp-for="Id" />
     <div class="form-group">
-        <label>Tên</label>
+        <label>UserName</label>
         <input asp-for="Name" class="form-control" required />
         <span asp-validation-for="Name" class="text-danger"></span>
     </div>

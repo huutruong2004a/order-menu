@@ -25,8 +25,29 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             var user = await _userManager.FindByIdAsync(id);
             if (user == null) return NotFound();
 
-            var roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
             var userRoles = await _userManager.GetRolesAsync(user);
+            if (userRoles.Contains("Admin"))
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi thông tin của tài khoản Admin.";
+                return RedirectToAction("Index", "Account", new { area = "Admin" });
+            }
+
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser != null && currentUser.Id == id && await _userManager.IsInRoleAsync(currentUser, "Admin"))
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi vai trò của chính mình.";
+                return RedirectToAction("Index"); // Hoặc trả về thông báo lỗi nếu muốn
+            }
+
+            var roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+
+            var model = new Account
+            {
+                Id = user.Id,
+                Email = user.Email,
+                Name = user.Name ?? "", // Adjust based on your implementation
+                Role = userRoles.FirstOrDefault() ?? "User"
+            };
 
             ViewBag.Roles = roles;
             return View(PATH+"EditRole.cshtml",new Account { Id = user.Id, Email = user.Email, Role = userRoles.FirstOrDefault() ?? "User"});
@@ -36,30 +57,61 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditRole(Account model)
         {
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+                return View(model);
+            }
 
             var user = await _userManager.FindByIdAsync(model.Id);
             if (user == null) return NotFound();
 
-            // Lấy danh sách role hiện tại của user
+            // Kiểm tra nếu user có role Admin
             var userRoles = await _userManager.GetRolesAsync(user);
+            if (userRoles.Contains("Admin"))
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi thông tin của tài khoản Admin.";
+                return RedirectToAction("Index", "Account", new { area = "Admin" });
+            }
 
-            // Xóa tất cả role cũ và thêm role mới
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser != null && currentUser.Id == model.Id)
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi thông tin của chính mình.";
+                return RedirectToAction(PATH+"Index.cshtml");
+            }
+
+            // Update FullName (assuming IdentityUser has this property)
+            user.Name = model.Name; // Adjust based on your implementation
+
+            // Update Password if provided
+            if (!string.IsNullOrEmpty(model.Password))
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var result = await _userManager.ResetPasswordAsync(user, token, model.Password);
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+                    ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+                    return View(model);
+                }
+            }
+
+            // Update Role
+            /*var userRoles = await _userManager.GetRolesAsync(user);*/
             await _userManager.RemoveFromRolesAsync(user, userRoles);
             await _userManager.AddToRoleAsync(user, model.Role);
 
-            // Đăng xuất người dùng nếu họ đang đăng nhập
-            var currentUser = await _userManager.GetUserAsync(User);
-            if (currentUser != null && currentUser.Id == user.Id)
-            {
-                // Nếu Admin chỉnh sửa chính mình, đăng xuất ngay lập tức
-                await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
-                return RedirectToAction("Login", "Account", new { area = "Identity" });
-            }
-            else
-            {
-                // Đăng xuất người dùng bị chỉnh sửa (nếu họ đang đăng nhập)
-                await _userManager.UpdateSecurityStampAsync(user); // Invalidates security stamp, buộc đăng xuất trên các thiết bị
-            }
+            // Update the user in the database (for FullName)
+            await _userManager.UpdateAsync(user);
+
+            // Invalidate security stamp to force logout on other devices
+            await _userManager.UpdateSecurityStampAsync(user);
+
+            TempData["SuccessMessage"] = "Cập nhật thông tin tài khoản thành công!";
 
             return RedirectToAction("Index", "Account");
         }

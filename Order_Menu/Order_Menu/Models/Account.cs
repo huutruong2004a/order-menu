@@ -20,7 +20,7 @@ namespace Order_Menu.Models
         public string ConfirmPassword { get; set; }
         [Required]
         public string Role { get; set; } // Vai trò của tài khoản
-        [Required]
-        public string? Name { get; set; }
+        [Required]     
+        public string Name { get; set; }
     }
 }
