@@ -57,7 +57,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> EditRole(Account model)
         {
-            if (!ModelState.IsValid)
+            /*if (!ModelState.IsValid)
             {
                 ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
                 return View(PATH + "EditRole.cshtml",model);
@@ -101,7 +101,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             }
 
             // Update Role
-            /*var userRoles = await _userManager.GetRolesAsync(user);*/
+            *//*var userRoles = await _userManager.GetRolesAsync(user);*//*
             await _userManager.RemoveFromRolesAsync(user, userRoles);
             await _userManager.AddToRoleAsync(user, model.Role);
 
@@ -109,6 +109,76 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             await _userManager.UpdateAsync(user);
 
             // Invalidate security stamp to force logout on other devices
+            await _userManager.UpdateSecurityStampAsync(user);
+
+            TempData["SuccessMessage"] = "Cập nhật thông tin tài khoản thành công!";
+
+            return RedirectToAction("Index", "Account");*/
+            // Xác thực tùy chỉnh: Nếu Mật khẩu được cung cấp, Xác nhận mật khẩu phải khớp
+            if (!string.IsNullOrEmpty(model.Password) && model.Password != model.ConfirmPassword)
+            {
+                ModelState.AddModelError("ConfirmPassword", "Trường Xác nhận mật khẩu phải khớp với Mật khẩu.");
+            }
+
+            // Xóa xác thực ModelState cho Tên người dùng, Mật khẩu và Xác nhận mật khẩu để biến chúng thành tùy chọn
+            ModelState.Remove("Name");
+            ModelState.Remove("Password");
+            ModelState.Remove("ConfirmPassword");
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+                return View(PATH + "EditRole.cshtml", model);
+            }
+
+            var user = await _userManager.FindByIdAsync(model.Id);
+            if (user == null) return NotFound();
+
+            // Kiểm tra nếu người dùng có vai trò Admin
+            var userRoles = await _userManager.GetRolesAsync(user);
+            if (userRoles.Contains("Admin"))
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi thông tin của tài khoản Admin.";
+                return RedirectToAction("Index", "Account", new { area = "Admin" });
+            }
+
+            var currentUser = await _userManager.GetUserAsync(User);
+            if (currentUser != null && currentUser.Id == model.Id)
+            {
+                TempData["ErrorMessage"] = "Bạn không thể thay đổi thông tin của chính mình.";
+                return RedirectToAction(PATH + "Index.cshtml");
+            }
+
+            // Cập nhật Tên người dùng nếu được cung cấp
+            if (!string.IsNullOrEmpty(model.Name))
+            {
+                user.Name = model.Name;
+            }
+
+            // Cập nhật Mật khẩu nếu được cung cấp
+            if (!string.IsNullOrEmpty(model.Password))
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var result = await _userManager.ResetPasswordAsync(user, token, model.Password);
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
+                    ViewBag.Roles = await _roleManager.Roles.Select(r => r.Name).ToListAsync();
+                    return View(PATH + "EditRole.cshtml", model);
+                }
+            }
+
+            // Cập nhật Vai trò
+            await _userManager.RemoveFromRolesAsync(user, userRoles);
+            await _userManager.AddToRoleAsync(user, model.Role);
+
+            // Cập nhật người dùng trong cơ sở dữ liệu (cho Tên người dùng)
+            await _userManager.UpdateAsync(user);
+
+            // Vô hiệu hóa dấu bảo mật để buộc đăng xuất trên các thiết bị khác
             await _userManager.UpdateSecurityStampAsync(user);
 
             TempData["SuccessMessage"] = "Cập nhật thông tin tài khoản thành công!";
