@@ -13,5 +13,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Dish> Dishes { get; set; } 
     public DbSet<Category> Categories { get; set; }
     public DbSet<DishImage> DishImages { get; set; }
+    public DbSet<Order> Orders { get; set; }
+    public DbSet<OrderDetail> OrderDetails { get; set; }
+    public DbSet<Table> Tables { get; set; }
 
 }

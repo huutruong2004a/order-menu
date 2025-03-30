@@ -1,0 +1,19 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Order_Menu.Models
+{
+    public class Order
+    {
+        public int Id { get; set; }
+        public required string? CustomerPhone { get; set; } // SĐT khách hàng (nếu đăng ký tích điểm)
+        public int TableId { get; set; } // Bàn
+        public Table? Table { get; set; }
+        public DateTime OrderDate { get; set; } // Thời gian đặt
+        public string Status { get; set; } // Trạng thái (Pending, Confirmed, Completed, Cancelled)
+        public decimal TotalAmount { get; set; } // Tổng tiền
+        public string? Note { get; set; } // Ghi chú đơn hàng
+        public bool IsPaid { get; set; } // Trạng thái thanh toán
+        public ICollection<OrderDetail> OrderDetails { get; set; } // Chi tiết đơn hàng
+        public string? Feedback { get; set; } // Phản hồi từ khách
+    }
+}
