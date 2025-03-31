@@ -1,4 +1,4 @@
-image: mcr.microsoft.com/dotnet/sdk:9.0  # Sử dụng SDK .NET 8.0 (cập nhật theo phiên bản của bạn)
+image: mcr.microsoft.com/dotnet/sdk:9.0  # Sử dụng SDK .NET 9.0
 
 stages:
   - build
@@ -13,13 +13,13 @@ variables:
 before_script:
   - echo "Đang chuẩn bị môi trường CI/CD..."
   - dotnet --version  # Kiểm tra phiên bản .NET
-  - dotnet restore    # Khôi phục package
+  - dotnet restore ./Order_Menu/Order_Menu.sln  # Khôi phục package
 
 build:
   stage: build
   script:
     - echo "Bắt đầu build ứng dụng..."
-    - dotnet build --configuration Release
+    - dotnet build ./Order_Menu/Order_Menu.sln --configuration Release
   artifacts:
     paths:
       - bin/
@@ -29,7 +29,7 @@ test:
   stage: test
   script:
     - echo "Chạy unit test..."
-    - dotnet test --logger trx --results-directory TestResults
+    - dotnet test ./Order_Menu/Order_Menu.sln --logger trx --results-directory TestResults
   artifacts:
     paths:
       - TestResults/
@@ -39,7 +39,7 @@ publish:
   stage: publish
   script:
     - echo "Đóng gói ứng dụng..."
-    - dotnet publish -c Release -o $BUILD_PATH
+    - dotnet publish ./Order_Menu/Order_Menu.sln -c Release -o $BUILD_PATH
   artifacts:
     paths:
       - $BUILD_PATH/
