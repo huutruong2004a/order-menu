@@ -35,7 +35,7 @@ test:
       - TestResults/
     when: always  # Luôn lưu kết quả test
 
-test:
+test2:
   stage: test
   script:
     - echo "Chạy unit test..."
