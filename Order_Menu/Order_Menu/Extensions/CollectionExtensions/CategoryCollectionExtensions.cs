@@ -3,7 +3,7 @@ using Order_Menu.Repositories.Implementations.CategoryRepository;
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 
-namespace Order_Menu.Extensions
+namespace Order_Menu.Extensions.CollectionExtensions
 {
     public static class CategoryCollectionExtensions
     {
