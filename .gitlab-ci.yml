@@ -35,6 +35,16 @@ test:
       - TestResults/
     when: always  # Luôn lưu kết quả test
 
+test:
+  stage: test
+  script:
+    - echo "Chạy unit test..."
+    - dotnet test ./Order_Menu.Tests/Order_Menu.Tests.csproj --logger trx --results-directory TestResults
+  artifacts:
+    paths:
+      - TestResults/
+    when: always  # Luôn lưu kết quả test
+
 publish:
   stage: publish
   script:
