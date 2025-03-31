@@ -39,7 +39,7 @@ test2:
   stage: test
   script:
     - echo "Chạy unit test..."
-    - dotnet test ./Order_Menu.Tests/Order_Menu.Tests.csproj --logger trx --results-directory TestResults
+    - dotnet test ./Order_Menu/Order_Menu.Tests/Order_Menu.Tests.csproj --logger trx --results-directory TestResults
   artifacts:
     paths:
       - TestResults/
