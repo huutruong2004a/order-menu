@@ -2,7 +2,7 @@
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Order_Menu.Extensions
+namespace Order_Menu.Extensions.CollectionExtensions
 {
     public static class DishCollectionExtensions
     {
