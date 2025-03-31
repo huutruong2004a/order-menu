@@ -1,0 +1,87 @@
+﻿@model Order_Menu.Models.Account
+
+@{
+    ViewData["Title"] = "Tạo tài khoản";
+}
+
+<h2>Tạo tài khoản</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+{
+    <div class="alert alert-danger">
+        @foreach (var modelError in ViewData.ModelState.Values.SelectMany(x => x.Errors))
+        {
+            <p>@modelError.ErrorMessage</p>
+        }
+    </div>
+}
+
+<form asp-controller="CreateAccount" asp-action="Create" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label>UserName</label>
+        <input asp-for="Name" class="form-control" required />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" required />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" required />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password" class="form-control" required />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Role</label>
+        <select asp-for="Role" asp-items="ViewBag.Roles" class="form-control">
+            <option disabled selected>--------Chọn vai trò--------</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Tạo</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $.validator.setDefaults({
+                ignore: []
+            });
+
+            const form = document.querySelector("form");
+            const password = document.querySelector("input[name='Password']");
+            const confirmPassword = document.querySelector("input[name='ConfirmPassword']");
+            const errorSpan = document.querySelector("span[data-valmsg-for='ConfirmPassword']");
+
+            form.addEventListener("submit", function (event) {
+                if (password.value !== confirmPassword.value) {
+                    errorSpan.textContent = "Mật khẩu xác nhận không trùng khớp.";
+                    errorSpan.classList.add("text-danger");
+                    event.preventDefault();
+                } else {
+                    errorSpan.textContent = "";
+                }
+            });
+        });
+    </script>
+}

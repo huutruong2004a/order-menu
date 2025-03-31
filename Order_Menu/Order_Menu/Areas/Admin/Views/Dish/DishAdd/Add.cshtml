@@ -1,0 +1,64 @@
+﻿@model Order_Menu.Models.Dish
+
+<h2 class="mb-4">Thêm món ăn</h2>
+
+<form asp-action="Add" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
+    <div class="form-group mb-3">
+        <label for="CategoryId" class="form-label">Danh mục:</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control" required>
+            <option value="">-- Chọn danh mục --</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="Name" class="form-label">Tên món ăn:</label>
+        <input type="text" asp-for="Name" class="form-control" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="Price" class="form-label">Giá:</label>
+        <input type="number" asp-for="Price" class="form-control" step="0.01" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="Description" class="form-label">Mô tả:</label>
+        <textarea asp-for="Description" class="form-control" required></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="Image" class="form-label">Hình ảnh:</label>
+        <input type="file" name="imageFile" class="form-control" accept="image/*" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="IsAvailable" class="form-label">Tình trạng:</label>
+        <select asp-for="IsAvailable" class="form-control">
+            <option value="true">Còn hàng</option>
+            <option value="false">Hết hàng</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="IsBestSeller" class="form-label">Best Seller:</label>
+        <select asp-for="IsBestSeller" class="form-control">
+            <option value="true">🔥 Có</option>
+            <option value="false">❌ Không</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Thêm món ăn</button>
+</form>
+
+<a class="btn btn-secondary mt-3" asp-controller="DishIndex" asp-action="Index">Quay lại danh sách</a>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger mt-3">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}

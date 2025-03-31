@@ -1,0 +1,30 @@
+﻿@model Order_Menu.Models.Account
+
+@{
+    ViewData["Title"] = "Xóa tài khoản";
+}
+
+<h2 class="text-danger">Xác nhận xóa tài khoản</h2>
+<p class="text-warning">Bạn có chắc chắn muốn xóa tài khoản này không?</p>
+
+<div class="card border-danger mb-3" style="max-width: 400px;">
+    <div class="card-header bg-danger text-white">Thông tin tài khoản</div>
+    <div class="card-body">
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Quyền:</strong> @Model.Role</p>
+    </div>
+</div>
+
+@if (Model.Role != "Admin")
+{
+    <form asp-controller="DeleteAccount" asp-action="DeleteConfirmed" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+}
+else
+{
+    <div class="alert alert-warning">Bạn không thể xóa tài khoản có quyền Admin.</div>
+    <a asp-controller="Account" asp-action="Index" class="btn btn-secondary">Quay lại</a>
+}

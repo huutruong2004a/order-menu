@@ -1,0 +1,36 @@
+﻿@model Order_Menu.Models.Dish
+
+@{
+    ViewData["Title"] = "Dish Details";
+}
+
+<h2>@Model.Name</h2>
+
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <img src="@Model.ImageUrl" alt="@Model.Name" width="200" />
+}
+else
+{
+    <p><strong>Không có hình ảnh</strong></p>
+}
+
+<p><strong>Giá:</strong> @Model.Price VNĐ</p>
+<p><strong>Mô tả:</strong> @Model.Description</p>
+<p><strong>Danh mục:</strong> @(Model.Category?.Name ?? "Không có")</p>
+
+@if (Model.IsAvailable)
+{
+    <p style="color: green;"><strong>Có sẵn</strong></p>
+}
+else
+{
+    <p style="color: red;"><strong>Hết hàng</strong></p>
+}
+
+@if (Model.IsBestSeller)
+{
+    <p style="color: gold;"><strong>🔥 Món bán chạy!</strong></p>
+}
+
+<a asp-controller="DishIndex" asp-action="Index">Quay lại danh sách</a>

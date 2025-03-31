@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Order_Menu.Models.Dish>
+
+<h2>Danh sách món ăn</h2>
+<a class="btn btn-primary" asp-controller="DishAdd" asp-action="Add">Thêm món ăn</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            @* <th>ID</th> *@
+            <th>Tên món</th>
+            <th>Giá</th>
+            <th>Ảnh</th>
+            <th>Mô tả</th>
+            <th>Danh mục</th>
+            <th>Tình trạng</th>
+            <th>Best Seller</th>
+            <th>Chức năng</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var dish in Model)
+            {
+                <tr>
+                    @* <td>@dish.Id</td> *@
+                    <td>@dish.Name</td>
+                    <td>@dish.Price.ToString("C")</td> 
+                    <td>
+                        @if (!string.IsNullOrEmpty(dish.ImageUrl))
+                        {
+                            <img src="@dish.ImageUrl" alt="@dish.Name" width="50" height="50" />
+                        }
+                        else
+                        {
+                            <span>Không có ảnh</span>
+                        }
+                    </td>
+                    <td>@dish.Description</td>
+                    <td>@(dish.Category != null ? dish.Category.Name : "Không có")</td>
+                    <td>@(dish.IsAvailable ? "Còn hàng" : "Hết hàng")</td>
+                    <td>@(dish.IsBestSeller ? "🔥" : "❌")</td>
+                     <td> 
+                        <a class="btn btn-warning" asp-controller="DishUpdate" asp-action="Update" asp-route-id="@dish.Id">Sửa</a>
+                        <a class="btn btn-danger" asp-controller="DishDelete" asp-action="Delete" asp-route-id="@dish.Id">Xóa</a>
+                        <a class="btn btn-warning" asp-controller="DishDetail" asp-action="Details" asp-route-id="@dish.Id">Chi Tiết</a>
+                    </td> 
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="9" class="text-center">Không có món ăn nào.</td>
+            </tr>
+        }
+    </tbody>
+</table>
