@@ -1,11 +1,13 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Order_Menu.Models
 {
     public class Order
     {
         public int Id { get; set; }
-        public required string? CustomerPhone { get; set; } // SĐT khách hàng (nếu đăng ký tích điểm)
+        public string? CustomerPhone { get; set; } // SĐT khách hàng (nếu đăng ký tích điểm)
         public int TableId { get; set; } // Bàn
         public Table? Table { get; set; }
         public DateTime OrderDate { get; set; } // Thời gian đặt
@@ -13,7 +15,10 @@ namespace Order_Menu.Models
         public decimal TotalAmount { get; set; } // Tổng tiền
         public string? Note { get; set; } // Ghi chú đơn hàng
         public bool IsPaid { get; set; } // Trạng thái thanh toán
-        public ICollection<OrderDetail> OrderDetails { get; set; } // Chi tiết đơn hàng
+        
         public string? Feedback { get; set; } // Phản hồi từ khách
+        [ForeignKey("TableId")]
+        [ValidateNever]
+        public ICollection<OrderDetail> OrderDetails { get; set; } // Chi tiết đơn hàng
     }
 }

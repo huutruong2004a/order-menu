@@ -369,6 +369,9 @@ namespace Order_Menu.Data.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int>("TableId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("UnitPrice")
                         .HasColumnType("decimal(18,2)");
 
@@ -376,7 +379,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("DishId");
 
-                    b.HasIndex("OrderId");
+                    b.HasIndex("TableId");
 
                     b.ToTable("OrderDetails");
                 });
@@ -497,7 +500,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasOne("Order_Menu.Models.Order", "Order")
                         .WithMany("OrderDetails")
-                        .HasForeignKey("OrderId")
+                        .HasForeignKey("TableId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

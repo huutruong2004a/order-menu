@@ -20,7 +20,14 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
     .AddDefaultTokenProviders()
     .AddDefaultUI()
     .AddEntityFrameworkStores<ApplicationDbContext>();
-
+// Đặt trước AddControllersWithViews(); 
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 builder.Services.AddControllersWithViews();
 
 builder.Services.DishServices();
@@ -49,7 +56,8 @@ else
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
+// Đặt trước UseRouting 
+app.UseSession();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -66,6 +74,7 @@ app.AccountRoute(); //route tài khoản
 
 app.TableRoute(); //route bàn
 
+app.CartRoute(); //route giỏ hàng
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
