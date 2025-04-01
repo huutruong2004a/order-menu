@@ -16,7 +16,7 @@ namespace Order_Menu.Repositories.Implementations.CategoryRepository
         {
             var product = await _context.Categories.FindAsync(id);
             if (product == null)
-                throw new KeyNotFoundException($"Category with ID {id} not found.");
+                throw new KeyNotFoundException($"Danh mục {id} không tồn tại.");
 
             _context.Categories.Remove(product);
             await _context.SaveChangesAsync();

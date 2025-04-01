@@ -12,7 +12,7 @@ namespace Order_Menu.Extensions.CollectionExtensions
             services.AddScoped<IGetAllAsyncTable, GetAllAsyncTable>();
             services.AddScoped<IGetByIdAsyncTable, GetByIdAsyncTable>();
             services.AddScoped<IAddAsyncTable, AddAsyncTable>();
-            //services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
+            services.AddScoped<IDeleteAsyncTable,DeleteAsyncTable>();
             //services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
 
             return services;

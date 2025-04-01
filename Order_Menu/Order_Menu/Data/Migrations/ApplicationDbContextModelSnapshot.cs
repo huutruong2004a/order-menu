@@ -245,7 +245,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("Order_Menu.Models.Dish", b =>
@@ -284,7 +284,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Dishes");
+                    b.ToTable("Dishes", (string)null);
                 });
 
             modelBuilder.Entity("Order_Menu.Models.DishImage", b =>
@@ -306,7 +306,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("DishId");
 
-                    b.ToTable("DishImages");
+                    b.ToTable("DishImages", (string)null);
                 });
 
             modelBuilder.Entity("Order_Menu.Models.Order", b =>
@@ -346,7 +346,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("TableId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", (string)null);
                 });
 
             modelBuilder.Entity("Order_Menu.Models.OrderDetail", b =>
@@ -381,10 +381,10 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("TableId");
 
-                    b.ToTable("OrderDetails");
+                    b.ToTable("OrderDetails", (string)null);
                 });
 
-            modelBuilder.Entity("Order_Menu.Models.Table", b =>
+            modelBuilder.Entity("Order_Menu.Models.TableMenu", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -405,7 +405,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tables");
+                    b.ToTable("Tables", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -483,7 +483,7 @@ namespace Order_Menu.Data.Migrations
 
             modelBuilder.Entity("Order_Menu.Models.Order", b =>
                 {
-                    b.HasOne("Order_Menu.Models.Table", "Table")
+                    b.HasOne("Order_Menu.Models.TableMenu", "Table")
                         .WithMany("Orders")
                         .HasForeignKey("TableId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -524,7 +524,7 @@ namespace Order_Menu.Data.Migrations
                     b.Navigation("OrderDetails");
                 });
 
-            modelBuilder.Entity("Order_Menu.Models.Table", b =>
+            modelBuilder.Entity("Order_Menu.Models.TableMenu", b =>
                 {
                     b.Navigation("Orders");
                 });

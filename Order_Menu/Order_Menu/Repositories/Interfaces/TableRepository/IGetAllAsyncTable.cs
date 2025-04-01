@@ -4,6 +4,6 @@ namespace Order_Menu.Repositories.Interfaces.TableRepository
 {
     public interface IGetAllAsyncTable
     {
-        Task<IEnumerable<Table>> GetAllAsync();
+        Task<IEnumerable<TableMenu>> GetAllAsync();
     }
 }

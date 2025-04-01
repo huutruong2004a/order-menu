@@ -12,9 +12,9 @@ namespace Order_Menu.Repositories.Implementations.TableRepository
         public GetAllAsyncTable(ApplicationDbContext context)
         {
             _context = context;
-        }
+        }   
 
-        public async Task<IEnumerable<Table>> GetAllAsync()
+        public async Task<IEnumerable<TableMenu>> GetAllAsync()
         {
             return await _context.Tables.Include(d => d.Orders).ToListAsync();
         }
