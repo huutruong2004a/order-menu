@@ -8,15 +8,15 @@
                 name: "Table_index",
                 pattern: "{area:exists}/{controller=Table}/{action=Index}/{id?}");
 
-            //app.MapControllerRoute(
-            //    name: "category_add",
-            //    pattern: "{area:exists}/Category/Add",
-            //    defaults: new { controller = "AddCategory", action = "Add" });
+            app.MapControllerRoute(
+                name: "AddTable",
+                pattern: "{area:exists}/Table/Add",
+                defaults: new { controller = "AddTable", action = "Add" });
 
-            //app.MapControllerRoute(
-            //    name: "category_delete",
-            //    pattern: "{area:exists}/Category/Delete/{id?}",
-            //    defaults: new { controller = "DeleteCategory", action = "Delete" });
+            app.MapControllerRoute(
+                name: "Table_delete",
+                pattern: "{area:exists}/Table/Delete/{id?}",
+                defaults: new { controller = "DeleteTable", action = "Delete" });
 
             //app.MapControllerRoute(
             //    name: "category_display",

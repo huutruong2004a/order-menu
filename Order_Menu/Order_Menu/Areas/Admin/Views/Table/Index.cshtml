@@ -1,5 +1,71 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<Order_Menu.Models.TableMenu>
+
 @{
+    ViewData["Title"] = "Index";
 }
+
+<h1>Index</h1>
+
+@* <p>
+    <a asp-controller="AddTable" asp-action="CreateTable">Create Table</a>
+</p> *@
+
+<button id="createTableBtn" class="btn btn-primary">Create Table</button>
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Số bàn
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody id="tableList">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                 Bàn số @Html.DisplayFor(modelItem => item.TableNumber)
+                </td>
+                <td>
+                    <a asp-controller="Table" asp-action="Update" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-controller="Table" asp-action="Display" asp-route-id="@item.Id">Details</a> |
+                    <a asp-controller="Table" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $("#createTableBtn").click(function (e) {
+        e.preventDefault();
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("CreateTable", "AddTable", new { area = "Admin" })",
+            success: function (response) {
+                if (response.success) {
+                    $("#tableList").append(
+                        `<tr>
+                            <td>${response.tableNumber}</td>
+                            <td>
+                                <a href='/Admin/Table/Update/${response.tableId}'>Edit</a> |
+                                <a href='/Admin/Table/Display/${response.tableId}'>Details</a> |
+                                <a href='/Admin/Table/Delete/${response.tableId}'>Delete</a>
+                            </td>
+                        </tr>`
+                    );
+                    alert("Bàn đã được tạo thành công!");
+                }
+            },
+            error: function (error) {
+                alert("Có lỗi xảy ra!");
+            }
+        });
+    });
+</script>

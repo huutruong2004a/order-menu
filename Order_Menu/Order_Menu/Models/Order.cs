@@ -7,7 +7,7 @@ namespace Order_Menu.Models
         public int Id { get; set; }
         public required string? CustomerPhone { get; set; } // SĐT khách hàng (nếu đăng ký tích điểm)
         public int TableId { get; set; } // Bàn
-        public Table? Table { get; set; }
+        public TableMenu? Table { get; set; }
         public DateTime OrderDate { get; set; } // Thời gian đặt
         public string Status { get; set; } // Trạng thái (Pending, Confirmed, Completed, Cancelled)
         public decimal TotalAmount { get; set; } // Tổng tiền
