@@ -1,0 +1,43 @@
+﻿@model Order_Menu.Models.Order
+
+@{
+    ViewData["Title"] = "Hoàn tất đơn hàng";
+}
+
+<h2>Hoàn tất đơn hàng</h2>
+
+<p>Cảm ơn bạn đã đặt hàng! Số đơn hàng của bạn là: <strong>@Model.Id</strong></p>
+
+<h3>Chi tiết đơn hàng</h3>
+<p><strong>Số bàn:</strong> @Model.TableId</p>
+<p><strong>Ngày đặt hàng:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm:ss")</p>
+<p><strong>Trạng thái:</strong> @Model.Status</p>
+
+@if (Model.OrderDetails != null && Model.OrderDetails.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Món ăn</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@(item.Dish != null ? item.Dish.Name : "Không xác định")</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có món nào trong đơn hàng này.</p>
+}
+
+<a asp-controller="HomeMenu" asp-action="Index" class="btn btn-primary">Quay lại trang chủ</a>
