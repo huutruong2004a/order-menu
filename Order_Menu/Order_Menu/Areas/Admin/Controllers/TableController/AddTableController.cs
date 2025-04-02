@@ -29,7 +29,7 @@ namespace Order_Menu.Areas.Admin.Controllers.TableController
             {
                 Status = "Available"
             };
-            await _addtable.AddAsync(table);
+            await _addtable.AddTableAsync(table);
             table.TableNumber = table.Id.ToString();
             return Json(new { success = true, tableId = table.Id, tableNumber = table.TableNumber });
         }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Order_Menu.Models;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 using Order_Menu.Repositories.Interfaces.TableRepository;
@@ -6,6 +7,8 @@ using System.IO;
 
 namespace Order_Menu.Areas.Admin.Controllers.TableController
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
     public class DeleteTableController : Controller
     {
         private readonly IDeleteAsyncTable _delete;

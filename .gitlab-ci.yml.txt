@@ -1,0 +1,56 @@
+image: mcr.microsoft.com/dotnet/sdk:9.0  # Sử dụng SDK .NET 9.0
+
+stages:
+  - build
+  - test
+  - publish
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1  # Tắt telemetry
+  DOTNET_NOLOGO: 1
+  BUILD_PATH: "build_output"  # Thư mục chứa bản build
+
+before_script:
+  - echo "Đang chuẩn bị môi trường CI/CD..."
+  - dotnet --version  # Kiểm tra phiên bản .NET
+  - dotnet restore ./Order_Menu/Order_Menu.sln  # Khôi phục package
+
+build:
+  stage: build
+  script:
+    - echo "Bắt đầu build ứng dụng..."
+    - dotnet build ./Order_Menu/Order_Menu.sln --configuration Release
+  artifacts:
+    paths:
+      - bin/
+    expire_in: 1 day  # Lưu artifacts trong 1 ngày
+
+test:
+  stage: test
+  script:
+    - echo "Chạy unit test..."
+    - dotnet test ./Order_Menu/Order_Menu.sln --logger trx --results-directory TestResults
+  artifacts:
+    paths:
+      - TestResults/
+    when: always  # Luôn lưu kết quả test
+
+test2:
+  stage: test
+  script:
+    - echo "Chạy unit test..."
+    - dotnet test ./Order_Menu/Order_Menu.Tests/Order_Menu.Tests.csproj --logger trx --results-directory TestResults
+  artifacts:
+    paths:
+      - TestResults/
+    when: always  # Luôn lưu kết quả test
+
+publish:
+  stage: publish
+  script:
+    - echo "Đóng gói ứng dụng..."
+    - dotnet publish ./Order_Menu/Order_Menu.sln -c Release -o $BUILD_PATH
+  artifacts:
+    paths:
+      - $BUILD_PATH/
+    expire_in: 1 week  # Giữ bản build trong 1 tuần

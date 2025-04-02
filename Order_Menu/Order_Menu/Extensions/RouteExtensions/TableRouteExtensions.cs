@@ -18,11 +18,15 @@
                 pattern: "{area:exists}/Table/Delete/{id?}",
                 defaults: new { controller = "DeleteTable", action = "Delete" });
 
-            //app.MapControllerRoute(
-            //    name: "category_display",
-            //    pattern: "{area:exists}/Category/Display/{id?}",
-            //    defaults: new { controller = "DisplayCategory", action = "Display" });
+            app.MapControllerRoute(
+                name: "table_display",
+                pattern: "{area:exists}/Table/Display/{id?}",
+                defaults: new { controller = "DisplayTable", action = "Display" });
 
+            app.MapControllerRoute(
+                name: "table_display",
+                pattern: "/Table/Display/{id?}",
+                defaults: new { controller = "DisplayTable", action = "Display" });
             //app.MapControllerRoute(
             //    name: "category_update",
             //    pattern: "{area:exists}/Category/Update/{id?}",

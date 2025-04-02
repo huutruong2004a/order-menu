@@ -25,7 +25,7 @@ namespace Order_Menu.Repositories.Implementations.TableRepository
         //    await _context.SaveChangesAsync();
         //}
 
-        public async Task AddAsync(TableMenu table)
+        public async Task AddTableAsync(TableMenu table)
         {
             // Lấy danh sách ID đã có
             var existingIds = _context.Tables
