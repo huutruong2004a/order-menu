@@ -31,9 +31,10 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             var model = new Account
             {
                 Id = user.Id,
-                Email = user.Email,
+                Email = user.Email ?? string.Empty, // Nếu Email null, gán chuỗi rỗng để tránh lỗi
                 Role = (await _userManager.GetRolesAsync(user)).FirstOrDefault() ?? "User"
             };
+
 
             return View(PATH+"Delete.cshtml",model);
         }
@@ -69,7 +70,7 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
                 {
                     ModelState.AddModelError("", error.Description);
                 }
-                return View("Delete", new Account { Id = id, Email = user.Email });
+                return View("Delete", new Account { Id = id, Email = user?.Email ?? string.Empty });
             }
 
             return RedirectToAction("Index","Account");
