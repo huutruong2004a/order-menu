@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Order_Menu.Models.Dish>
+
+@{
+    ViewData["Title"] = "Home Menu";
+    int numOfQuantity = 1;
+}
+
+<section class="py-2">
+    <div class="container px-4 px-lg-5 mt-3">
+        <div class="d-flex flex-column gap-2">
+            @foreach (var item in Model)
+            {
+                <div class="d-flex align-items-center border rounded p-2" style="width: 100%; max-width: 450px;">
+                    <img src="@item.ImageUrl" alt="Image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                    <div class="flex-grow-1 px-2">
+                        <h6 class="mb-1" style="font-size: 14px;">@item.Name</h6>
+                        <p class="text-muted mb-0" style="font-size: 12px;">@item.Price.ToString("#,##0") VND</p>
+                    </div>
+                    <button class="btn btn-primary rounded-circle p-1" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-plus-lg text-white" style="font-size: 14px;"></i>
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</section>

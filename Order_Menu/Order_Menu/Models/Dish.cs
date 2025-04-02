@@ -9,7 +9,7 @@ namespace Order_Menu.Models
         [Required, StringLength(100)]
         public required string Name { get; set; }
 
-        [Range(0.01, 10000.00)]
+        [Range(0.01, 10000000)]
         public decimal Price { get; set; }
 
         public required string Description { get; set; }
