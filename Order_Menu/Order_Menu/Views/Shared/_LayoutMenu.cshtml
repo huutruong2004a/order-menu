@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Món Ăn Trực Tuyến</title>
+    <link href="~/css/LayoutMenu.css" rel="stylesheet" />
+    <link href="~/css/component.css" rel="stylesheet" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <a href="/" class="home-icon">
+                    <i class="fas fa-home"></i>
+                </a>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Bạn muốn tìm món gì ?">
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <nav class="categories">
+                <ul>
+                    @RenderSection("Nav", required: false)
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- New Dishes Section -->
+        <section class="new-dishes">
+            <div class="section-header">
+                <h2>Món mới phải thử</h2>
+                <div class="badge new">NEW</div>
+            </div>
+            <div class="food-card">
+                <div class="food-info">
+                    @RenderSection("New Dishesr", required: false)
+                </div>
+                <button class="add-btn"><i class="fas fa-plus"></i></button>
+            </div>
+            </div>
+        </section>
+
+        <!-- Top Sellers Section -->
+        <section class="top-sellers">
+            <div class="section-header">
+                <h2>Top bán chạy</h2>
+                <div class="badge top">🏆</div>
+            </div>
+
+            <div class="seller-list">
+                <div class="seller-card">
+                    <div class="food-info">
+                        @RenderSection("Top Sellers", required: false)
+                    </div>
+                    <button class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spicy Noodles Category -->
+        <section class="mi-cay-section">
+            @RenderBody()
+        </section>
+    </main>
+    <script src="~/js/component.js"></script>
+    <script src="~/js/script.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

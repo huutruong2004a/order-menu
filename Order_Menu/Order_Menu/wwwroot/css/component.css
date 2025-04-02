@@ -1,0 +1,164 @@
+﻿/* Component Product Item */
+.component__product-item-list {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0; /* Bỏ margin-bottom để không tạo khoảng cách dư thừa */
+    height: 100%; /* Đảm bảo chiều cao đồng nhất */
+}
+
+.component__touchable {
+    padding: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    height: 100%;
+}
+
+    .component__touchable:hover {
+        background-color: #f9f9f9;
+    }
+
+    .component__touchable.no-over {
+        overflow: hidden;
+    }
+
+/* Product Image Styles - Sửa phần này */
+.product-item--image--border {
+    width: 70px;
+    height: 70px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    position: relative; /* Thêm position relative */
+}
+
+.product-item--image {
+    width: 100%;
+    height: 100%;
+    position: relative; /* Đảm bảo position relative */
+}
+
+/* Sửa style cho ảnh */
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Quan trọng: đảm bảo ảnh lấp đầy container và giữ tỷ lệ */
+    object-position: center; /* Căn giữa ảnh */
+    border-radius: 6px;
+    position: absolute; /* Đặt ảnh ở vị trí tuyệt đối trong container */
+    top: 0;
+    left: 0;
+}
+
+/* Product Text Styles - Xử lý văn bản dài */
+.product-item--name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 6px;
+    padding-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.product-item--description {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    padding-left: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 36px; /* Giới hạn chiều cao */
+}
+
+.product-item--price {
+    font-weight: bold;
+    font-size: 15px;
+    color: #9e7545 !important;
+    padding-left: 10px;
+}
+
+/* Add to Cart Button Styles */
+.btn-add-cart__container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.btn-add-cart {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #9e7545 !important;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+    .btn-add-cart:hover {
+        transform: scale(1.1);
+    }
+
+.material-icons-round {
+    font-size: 18px !important;
+}
+
+/* Table Styles */
+table {
+    border-collapse: collapse;
+    table-layout: fixed; /* Quan trọng để xử lý văn bản dài */
+    width: 100%;
+}
+
+td {
+    padding: 0;
+    overflow: hidden; /* Quan trọng để xử lý văn bản dài */
+}
+
+/* Grid Layout cho sản phẩm */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .component__touchable {
+        padding: 10px;
+    }
+
+    .product-item--name {
+        font-size: 15px;
+    }
+
+    .product-item--description {
+        font-size: 12px;
+        -webkit-line-clamp: 1;
+        max-height: 18px;
+    }
+
+    .product-item--image--border {
+        width: 60px;
+        height: 60px;
+    }
+}
