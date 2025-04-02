@@ -2,25 +2,61 @@
 
 @{
     ViewData["Title"] = "Home Menu";
+    Layout = "~/Views/Shared/_LayoutMenu.cshtml"; 
     int numOfQuantity = 1;
 }
 
-<section class="py-2">
-    <div class="container px-4 px-lg-5 mt-3">
-        <div class="d-flex flex-column gap-2">
-            @foreach (var item in Model)
-            {
-                <div class="d-flex align-items-center border rounded p-2" style="width: 100%; max-width: 450px;">
-                    <img src="@item.ImageUrl" alt="Image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
-                    <div class="flex-grow-1 px-2">
-                        <h6 class="mb-1" style="font-size: 14px;">@item.Name</h6>
-                        <p class="text-muted mb-0" style="font-size: 12px;">@item.Price.ToString("#,##0") VND</p>
+<div class="mi-cay-container">
+
+    <div class="product-grid">
+        @foreach (var product in Model)
+        {
+            <div class="component__product-item-list">
+                <div class="component__touchable no-over">
+                    <div style="z-index: 1;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 70px;">
+                                        <div class="product-item--image--border">
+                                            <div class="product-item--image">
+                                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                                {
+                                                    <img src="@Url.Content(product.ImageUrl)" alt="@product.Name" class="product-img" />
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="product-item--name">
+                                            @product.Name
+                                        </div>
+                                        <table style="width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="vertical-align: top;">
+                                                        <div class="product-item--description">@product.Description</div>
+                                                        <div class="product-item--price">
+                                                            @product.Price
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                        <div class="btn-add-cart__container">
+                                                            <div class="btn-add-cart">
+                                                                <button class="add-btn"><i class="fas fa-plus"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <button class="btn btn-primary rounded-circle p-1" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
-                        <i class="bi bi-plus-lg text-white" style="font-size: 14px;"></i>
-                    </button>
                 </div>
-            }
-        </div>
+            </div>
+        }
     </div>
-</section>
+</div>
