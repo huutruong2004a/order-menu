@@ -1,6 +1,7 @@
 image: mcr.microsoft.com/dotnet/sdk:9.0  # Sử dụng SDK .NET 9.0
 
 stages:
+  - analyze
   - build
   - test
   - publish
@@ -15,6 +16,17 @@ before_script:
   - dotnet --version  # Kiểm tra phiên bản .NET
   - dotnet restore ./Order_Menu/Order_Menu.sln  # Khôi phục package
 
+analyze:
+  stage: analyze
+  script:
+    - echo "Chạy .NET Analyzers..."
+    # Sử dụng cờ /warnaserror để biến các cảnh báo thành lỗi
+    - dotnet build ./Order_Menu/Order_Menu.sln --configuration Release /warnaserror
+  artifacts:
+    paths:
+      - bin/
+    expire_in: 1 day
+
 build:
   stage: build
   script:
@@ -23,7 +35,7 @@ build:
   artifacts:
     paths:
       - bin/
-    expire_in: 1 day  # Lưu artifacts trong 1 ngày
+    expire_in: 1 day
 
 test:
   stage: test
@@ -33,7 +45,7 @@ test:
   artifacts:
     paths:
       - TestResults/
-    when: always  # Luôn lưu kết quả test
+    when: always
 
 test2:
   stage: test
@@ -43,7 +55,7 @@ test2:
   artifacts:
     paths:
       - TestResults/
-    when: always  # Luôn lưu kết quả test
+    when: always
 
 publish:
   stage: publish
@@ -53,4 +65,4 @@ publish:
   artifacts:
     paths:
       - $BUILD_PATH/
-    expire_in: 1 week  # Giữ bản build trong 1 tuần
+    expire_in: 1 week
