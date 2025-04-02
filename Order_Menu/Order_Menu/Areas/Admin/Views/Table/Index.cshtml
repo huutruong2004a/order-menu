@@ -12,8 +12,6 @@
 
 <button id="createTableBtn" class="btn btn-primary">Create Table</button>
 
-
-
 <table class="table">
     <thead>
         <tr>
@@ -32,7 +30,6 @@
                  Bàn số @Html.DisplayFor(modelItem => item.TableNumber)
                 </td>
                 <td>
-                    <a asp-controller="Table" asp-action="Update" asp-route-id="@item.Id">Edit</a> |
                     <a asp-controller="Table" asp-action="Display" asp-route-id="@item.Id">Details</a> |
                     <a asp-controller="Table" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
                 </td>
@@ -52,9 +49,8 @@
                 if (response.success) {
                     $("#tableList").append(
                         `<tr>
-                            <td>${response.tableNumber}</td>
+                            <td>Bàn số ${response.tableNumber}</td>
                             <td>
-                                <a href='/Admin/Table/Update/${response.tableId}'>Edit</a> |
                                 <a href='/Admin/Table/Display/${response.tableId}'>Details</a> |
                                 <a href='/Admin/Table/Delete/${response.tableId}'>Delete</a>
                             </td>

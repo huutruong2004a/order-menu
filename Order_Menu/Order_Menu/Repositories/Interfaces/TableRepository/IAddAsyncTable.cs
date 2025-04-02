@@ -4,6 +4,6 @@ namespace Order_Menu.Repositories.Interfaces.TableRepository
 {
     public interface IAddAsyncTable
     {
-        Task AddAsync(TableMenu table);
+        Task AddTableAsync(TableMenu table);
     }
 }
