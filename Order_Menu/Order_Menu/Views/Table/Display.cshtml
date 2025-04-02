@@ -2,11 +2,22 @@
 
 @{
     ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_LayoutMenu.cshtml";
+    int numOfQuantity = 1;
 }
 
-<h1>Bàn</h1>
-
-<div>
+@section Nav {
+    @foreach (var category in ViewBag.Category)
+    {
+        <li class="@(category.Id == 1 ? "active" : "")">
+            <a href="#@category.Name">@category.Name</a>
+        </li>
+    }
+}
+<h1>Bàn @Html.DisplayFor(model => model.TableNumber)</h1>
+<hr />
+<p>&nbsp;&nbsp;&nbsp;</p>
+@* <div>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">
@@ -16,8 +27,115 @@
             @Html.DisplayFor(model => model.TableNumber)
         </dd>
     </dl>
+</div> *@
+
+<div class="mi-cay-container">
+
+    <div class="product-grid">
+        @foreach (var dish in ViewBag.Dishes)
+        {
+            <div class="component__product-item-list" data-category="@dish.CategoryId">
+                <div class="component__touchable no-over">
+                    <div style="z-index: 1;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 70px;">
+                                        <div class="product-item--image--border">
+                                            <div class="product-item--image">
+                                                @if (!string.IsNullOrEmpty(dish.ImageUrl))
+                                                {
+                                                    <img src="@Url.Content(dish.ImageUrl)" alt="@dish.Name" class="product-img" />
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="product-item--name">
+                                            @dish.Name
+                                        </div>
+                                        <table style="width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="vertical-align: top;">
+                                                        <div class="product-item--description">@dish.Description</div>
+                                                        <div class="product-item--price">
+                                                            @dish.Price
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                        <div class="btn-add-cart__container">
+                                                            <div class="btn-add-cart">
+                                                                <button class="add-btn"><i class="fas fa-plus"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
 </div>
-<div>
-@*     <a asp-controller="Table" asp-action="update" asp-route-id="@Model?.Id">Edit</a> |
- *@    <a asp-controller="Table" asp-action="Index">Back to List</a>
-</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lấy tất cả các liên kết danh mục
+            const categoryLinks = document.querySelectorAll('.categories a');
+
+            // Thêm sự kiện click cho mỗi liên kết
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Xóa class active từ tất cả các liên kết
+                    categoryLinks.forEach(item => {
+                        item.parentElement.classList.remove('active');
+                    });
+
+                    // Thêm class active cho liên kết được nhấp
+                    this.parentElement.classList.add('active');
+
+                    // Lấy ID của danh mục từ href
+                    const categoryId = this.getAttribute('href').substring(1);
+
+                    // Hiển thị sản phẩm theo danh mục (bạn cần thêm logic này)
+                    filterProductsByCategory(categoryId);
+                });
+            });
+
+            // Hàm lọc sản phẩm theo danh mục
+            function filterProductsByCategory(categoryId) {
+                // Lấy tất cả các sản phẩm
+                const products = document.querySelectorAll('.component__product-item-list');
+
+                // Nếu categoryId là 'all', hiển thị tất cả sản phẩm
+                if (categoryId === 'all') {
+                    products.forEach(product => {
+                        product.style.display = 'block';
+                    });
+                    return;
+                }
+
+                // Lọc sản phẩm theo danh mục
+                products.forEach(product => {
+                    // Lấy danh mục của sản phẩm (bạn cần thêm data-category vào mỗi sản phẩm)
+                    const productCategory = product.getAttribute('data-category');
+
+                    if (productCategory === categoryId) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+}

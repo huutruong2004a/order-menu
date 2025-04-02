@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Order_Menu.Models;
+using Order_Menu.Repositories.Interfaces.DishRepository;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 using Order_Menu.Repositories.Interfaces.TableRepository;
 
@@ -9,14 +10,22 @@ namespace Order_Menu.Controllers.TableController
 
     public class DisplayTableController : Controller
     {
+        private readonly ICategoryGetAllAsync _categoryRepository;
+        private readonly IDishGetAllAsync _dishRepository;
         private readonly IGetByIdAsyncTable _getTableById;
         private const string PATH = "~/Views/Table/";
-        public DisplayTableController(IGetByIdAsyncTable GetTableId)
+        public DisplayTableController(IGetByIdAsyncTable GetTableId, ICategoryGetAllAsync categoryRepository, IDishGetAllAsync dishRepository)
         {
             _getTableById = GetTableId;
+            _categoryRepository = categoryRepository;
+            _dishRepository = dishRepository;
         }
         public async Task<IActionResult> Display(int id)
         {
+            var category = await _categoryRepository.GetAllAsync();
+            var dish = await _dishRepository.GetAllAsync();
+            ViewBag.Category = category;
+            ViewBag.Dishes = dish;
             var table = await _getTableById.GetByIdAsync(id);
             if (table == null)
             {
