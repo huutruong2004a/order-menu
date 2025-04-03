@@ -33,6 +33,7 @@ namespace Order_Menu.Repositories.DishRepository
                 existingDish.IsAvailable = dish.IsAvailable;
                 existingDish.IsBestSeller = dish.IsBestSeller;
                 existingDish.CategoryId = dish.CategoryId;
+                existingDish.Slug = SlugHelper.GenerateSlug(dish.Name);
 
                 await _context.SaveChangesAsync();
             }

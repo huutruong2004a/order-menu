@@ -15,7 +15,8 @@ namespace Order_Menu.Models
         public decimal TotalAmount { get; set; } // Tổng tiền
         public string? Note { get; set; } // Ghi chú đơn hàng
         public bool IsPaid { get; set; } // Trạng thái thanh toán
-        
+        public string? Slug { get; set; }
+
         public string? Feedback { get; set; } // Phản hồi từ khách
         [ForeignKey("TableId")]
         [ValidateNever]

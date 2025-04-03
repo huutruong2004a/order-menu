@@ -13,6 +13,10 @@
                 pattern: "{area:exists}/{controller=DishDetail}/{action=Details}/{id?}");
 
             app.MapControllerRoute(
+                name: "dish_detail",
+                pattern: "{area:exists}/{controller=DishDetail}/{action=Details}/{slug?}");
+
+            app.MapControllerRoute(
                 name: "dish_add",
                 pattern: "{area:exists}/{controller=DishAdd}/{action=Add}/{id?}");
 
@@ -23,6 +27,7 @@
             app.MapControllerRoute(
                 name: "dish_update",
                 pattern: "{area:exists}/{controller=DishUpdate}/{action=Update}/{id?}");
+
 
         }
     }

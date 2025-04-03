@@ -9,7 +9,7 @@
     @foreach (var category in ViewBag.Category)
     {
         <li class="@(category.Id == 1 ? "active" : "")">
-            <a href="#@category.Name">@category.Name</a>
+            <a href="#@category.Id">@category.Name</a>
         </li>
     }
 }
