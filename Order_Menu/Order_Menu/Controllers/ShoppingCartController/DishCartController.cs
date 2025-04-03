@@ -1,4 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Order_Menu.Data;
 using Order_Menu.Extensions;
 using Order_Menu.Models;
@@ -22,19 +25,17 @@ namespace Order_Menu.Controllers.ShoppingCartController
             _dishRepository = dishRepository;
         }
 
-        public async Task<IActionResult> AddToCart(int dishId, int quantity)
+        public async Task<IActionResult> AddToCart(int dishId, int quantity, int tableId)
         {
 
             try
             {
-                // Lấy thông tin món ăn từ database
                 var dish = await GetProductFromDatabase(dishId);
                 if (dish == null)
                 {
-                    return Json(new { success = false, message = "Dish not found" });
+                    return Json(new { success = false, message = "Món ăn không tồn tại" });
                 }
 
-                // Tạo cart item
                 var cartItem = new CartItem
                 {
                     DishId = dish.Id,
@@ -43,24 +44,20 @@ namespace Order_Menu.Controllers.ShoppingCartController
                     Quantity = quantity
                 };
 
-                // Lấy giỏ hàng từ session hoặc tạo mới
                 var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
                 cart.AddItem(cartItem);
 
-                // Lưu giỏ hàng vào session
                 HttpContext.Session.SetObjectAsJson("Cart", cart);
 
-                // Tìm số lượng hiện tại của món ăn trong giỏ hàng
                 var updatedItem = cart.Items.FirstOrDefault(item => item.DishId == dishId);
                 int updatedQuantity = updatedItem?.Quantity ?? quantity;
 
-                // Trả về thông tin chi tiết
                 return Json(new
                 {
                     success = true,
-                    cartItemCount = cart.Items.Count, // Tổng số món trong giỏ hàng
-                    dishName = dish.Name,            // Tên món ăn
-                    dishQuantity = updatedQuantity   // Số lượng hiện tại của món ăn trong giỏ hàng
+                    cartItemCount = cart.Items.Count,
+                    dishName = dish.Name,
+                    dishQuantity = updatedQuantity
                 });
             }
             catch (Exception ex)
@@ -85,50 +82,66 @@ new ShoppingCart();
 
         public IActionResult RemoveFromCart(int dishId)
         {
-            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart");
+            // Lấy TableId từ session
+            var tableId = HttpContext.Session.GetInt32("TableId") ?? 1;
+            string cartKey = $"Cart_Table_{tableId}";
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey);
 
             if (cart is not null)
             {
                 cart.RemoveItem(dishId);
-
-                // Lưu lại giỏ hàng vào Session sau khi đã xóa mục 
-                HttpContext.Session.SetObjectAsJson("Cart", cart);
+                HttpContext.Session.SetObjectAsJson(cartKey, cart);
             }
 
             return RedirectToAction("Index", "DishCart");
         }
 
-        public IActionResult Checkout()
+        public IActionResult Checkout(int? tableId)
         {
-            return View(new Order());
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
+            if (cart.Items.Count == 0)
+            {
+                return RedirectToAction("Index");
+            }
+
+            var order = new Order();
+            if (tableId.HasValue)
+            {
+                order.TableId = tableId.Value;
+            }
+
+            // Lấy danh sách bàn để hiển thị trong dropdown (nếu cần)
+            var tables = _context.Tables.ToList();
+            ViewBag.Tables = new SelectList(tables, "Id", "TableNumber", order.TableId);
+
+            return View("~/Views/Cart/Checkout.cshtml", order);
+
         }
 
         // POST: Xử lý đặt hàng
         [HttpPost]
         public async Task<IActionResult> Checkout(Order order)
         {
-            // Lấy giỏ hàng từ session
+
             var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart");
             if (cart == null || !cart.Items.Any())
             {
-                // Xử lý giỏ hàng trống
                 return RedirectToAction("Index");
             }
 
-            // Không sử dụng _userManager, TableId được truyền trực tiếp từ order
-            if (order.TableId <= 0) // Kiểm tra nếu TableId không hợp lệ
+            if (order.TableId <= 0)
             {
-                // Có thể thêm logic mặc định hoặc trả về lỗi
                 ModelState.AddModelError("TableId", "Vui lòng chọn bàn.");
+                var tables = _context.Tables.ToList();
+                ViewBag.Tables = new SelectList(tables, "Id", "TableNumber", order.TableId);
                 return View(order);
             }
 
             order.OrderDate = DateTime.UtcNow;
-            order.Status = "Pending"; // Trạng thái mặc định
+            order.Status = "Pending";
             order.TotalAmount = cart.Items.Sum(i => i.Price * i.Quantity);
-            order.IsPaid = false; // Mặc định chưa thanh toán
+            order.IsPaid = false;
 
-            // Tạo danh sách OrderDetails từ giỏ hàng
             order.OrderDetails = cart.Items.Select(i => new OrderDetail
             {
                 DishId = i.DishId,
@@ -136,15 +149,28 @@ new ShoppingCart();
                 UnitPrice = i.Price
             }).ToList();
 
-            // Thêm đơn hàng vào database
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
 
-            // Xóa giỏ hàng khỏi session
             HttpContext.Session.Remove("Cart");
 
-            // Chuyển hướng đến trang xác nhận hoàn thành
-            return View("OrderCompleted", order.Id);
+            // Chuyển hướng đến trang xác nhận với order.Id
+            return RedirectToAction("OrderCompleted", new { id = order.Id });
+
+        }
+        // Thêm action OrderCompleted
+        public IActionResult OrderCompleted(int id)
+        {
+            var order = _context.Orders.Include(o => o.OrderDetails)
+                .ThenInclude(od => od.Dish)
+                .FirstOrDefault(o => o.Id == id);
+
+            if (order == null)
+            {
+                return NotFound();
+            }
+
+            return View("~/Views/Cart/OrderCompleted.cshtml", order);
         }
     }
 }

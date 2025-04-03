@@ -1,13 +1,13 @@
 ﻿@model ShoppingCart
 
-<h2>Your Cart</h2>
+<h2>Giỏ hàng của bạn</h2>
 
 <table>
     <tr>
-        <th>Product</th>
-        <th>Quantity</th>
-        <th>Price</th>
-        <th>Total</th>
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Giá</th>
+        <th>Tổng cộng</th>
     </tr>
     @foreach (var item in Model.Items)
     {
@@ -17,15 +17,17 @@
             <td>@item.Price</td>
             <td>@(item.Price * item.Quantity)</td>
             <td>
-                <a asp-controller="DishCart" asp-action="RemoveFromCart" asp-route-dishId="@item.DishId">Remove</a>
+                <a asp-controller="DishCart" asp-action="RemoveFromCart" asp-route-dishId="@item.DishId">Xóa</a>
             </td>
         </tr>
     }
 </table>
-<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="1" class="btn btn-success m-2">
+@{
+    var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có
+}
+<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-success m-2">
     Quay về
 </a>
-<a asp-controller="DishCart" asp-action="Checkout" class="btn btn-success m-2">
-    Tới trang thanh
-    toán
+<a asp-controller="DishCart" asp-action="Checkout" asp-route-tableId="@tableId" class="btn btn-success m-2">
+    Tới trang thanh toán
 </a>

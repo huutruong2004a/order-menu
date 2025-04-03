@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Order_Menu.Extensions;
 using Order_Menu.Models;
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
@@ -31,7 +32,15 @@ namespace Order_Menu.Controllers.TableController
             {
                 return NotFound();
             }
+
+            // Lưu TableId vào session
+            HttpContext.Session.SetInt32("TableId", id);            
             return View(PATH + "Display.cshtml", table);
+        }
+        // Thêm action để chuyển hướng đến Checkout với TableId
+        public IActionResult GoToCheckout(int id)
+        {
+            return RedirectToAction("Checkout", "DishCart", new { tableId = id });
         }
     }
 }
