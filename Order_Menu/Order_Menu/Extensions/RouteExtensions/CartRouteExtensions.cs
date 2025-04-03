@@ -10,8 +10,18 @@
 
             app.MapControllerRoute(
                 name: "Cart_index",
-                pattern: "{area:exists}/ShoppingCart/Index",
-                defaults: new { controller = "IndexCart", action = "Index" });
+                pattern: "{area:exists}/DishCart/Index",
+                defaults: new { controller = "DishCart", action = "Index" });
+
+            app.MapControllerRoute(
+                name: "Cart_Add",
+                pattern: "DishCart/AddToCart",
+                defaults: new { controller = "DishCart", action = "AddToCart" });
+
+            app.MapControllerRoute(
+                name: "Cart_Checkout",
+                pattern: "DishCart/Checkout",
+                defaults: new { controller = "DishCart", action = "Checkout" });
         }
     }
 }
