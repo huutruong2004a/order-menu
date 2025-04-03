@@ -13,7 +13,7 @@ namespace Order_Menu.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20250325140457_inital")]
-    partial class inital
+    partial class Inital
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

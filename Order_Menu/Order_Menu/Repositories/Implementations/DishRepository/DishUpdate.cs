@@ -18,7 +18,7 @@ namespace Order_Menu.Repositories.DishRepository
 
         public async Task<Dish> GetByIdAsync(int id)
         {
-            return await _context.Dishes.FindAsync(id);
+            return await _context.Dishes.FindAsync(id) ?? throw new Exception("Dish not found"); ;
         }
 
         public async Task UpdateAsync(Dish dish)

@@ -16,9 +16,17 @@ namespace Order_Menu.Repositories.Implementations.TableRepository
         }
         public async Task<TableMenu> GetByIdAsync(int id)
         {
-            return await _context.Tables
-                .Include(p => p.Orders)
-                .FirstOrDefaultAsync(p => p.Id == id);
+            try
+            {
+                return await _context.Tables
+              .Include(p => p.Orders)
+              .FirstAsync(p => p.Id == id);
+            }
+            catch (InvalidOperationException ex) 
+            {
+                throw new KeyNotFoundException($"Bàn số {id} không tồn tại.", ex);
+            }
         }
+
     }
 }

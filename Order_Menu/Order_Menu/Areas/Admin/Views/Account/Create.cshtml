@@ -13,7 +13,7 @@
     </div>
 }
 
-@if (ViewData.ModelState.Any(x => x.Value.Errors.Any()))
+@if (ViewData.ModelState?.Any(x => x.Value?.Errors?.Any() == true) == true)
 {
     <div class="alert alert-danger">
         @foreach (var modelError in ViewData.ModelState.Values.SelectMany(x => x.Errors))
@@ -22,6 +22,7 @@
         }
     </div>
 }
+
 
 <form asp-controller="CreateAccount" asp-action="Create" method="post" enctype="multipart/form-data">
     <input type="hidden" asp-for="Id" />

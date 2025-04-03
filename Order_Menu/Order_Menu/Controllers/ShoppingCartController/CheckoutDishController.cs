@@ -35,9 +35,16 @@ namespace Order_Menu.Controllers.ShoppingCartController
 
             var order = new Order();
 
-            if (HttpContext.Session.GetInt32("TableId") != null)
+            //if (HttpContext.Session.GetInt32("TableId") != null)
+            //{
+            //    order.TableId = HttpContext.Session.GetInt32("TableId").Value;
+            //}
+
+            int? tableIdFromSession = HttpContext.Session.GetInt32("TableId");
+
+            if (tableIdFromSession.HasValue)
             {
-                order.TableId = HttpContext.Session.GetInt32("TableId").Value;
+                order.TableId = tableIdFromSession.Value;
             }
 
             return View("~/Views/Cart/Checkout.cshtml", order);
