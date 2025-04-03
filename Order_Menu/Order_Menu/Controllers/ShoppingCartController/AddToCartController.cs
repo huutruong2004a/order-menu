@@ -18,6 +18,12 @@ namespace Order_Menu.Controllers.ShoppingCartController
             // Giả sử bạn có phương thức lấy thông tin sản phẩm từ productId 
             var dish = await GetProductFromDatabase(dishId);
 
+            if (dish == null)
+            {
+                // Handle the case where the dish is not found
+                return NotFound();
+            }
+
             var cartItem = new CartItem
             {
                 DishId = dishId,
@@ -25,8 +31,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
                 Price = dish.Price,
                 Quantity = quantity
             };
-            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ??
-        new ShoppingCart();
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
             cart.AddItem(cartItem);
 
             HttpContext.Session.SetObjectAsJson("Cart", cart);
@@ -34,7 +39,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
             return RedirectToAction("Index");
         }
         // Các actions khác... 
-        private async Task<Dish> GetProductFromDatabase(int dishId)
+        private async Task<Dish?> GetProductFromDatabase(int dishId)
         {
             // Truy vấn cơ sở dữ liệu để lấy thông tin sản phẩm 
             var dish = await _dishRepository.GetByIdAsync(dishId);

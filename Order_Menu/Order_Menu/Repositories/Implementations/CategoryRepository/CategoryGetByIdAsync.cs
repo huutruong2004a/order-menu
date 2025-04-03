@@ -17,7 +17,7 @@ namespace Order_Menu.Repositories.Implementations.CategoryRepository
             // Fetch the product along with the associated category  
             return await _context.Categories
                 .Include(p => p.Dishes)
-                .FirstOrDefaultAsync(p => p.Id == id);
+                .FirstOrDefaultAsync(p => p.Id == id) ?? throw new Exception("Không có dữ liệu");
         }
     }
 }

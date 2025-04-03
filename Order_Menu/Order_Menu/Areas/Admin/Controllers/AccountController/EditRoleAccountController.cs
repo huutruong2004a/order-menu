@@ -44,13 +44,18 @@ namespace Order_Menu.Areas.Admin.Controllers.AccountController
             var model = new Account
             {
                 Id = user.Id,
-                Email = user.Email,
+                Email = user.Email ??"",
                 Name = user.Name ?? "", // Adjust based on your implementation
                 Role = userRoles.FirstOrDefault() ?? "User"
             };
 
             ViewBag.Roles = roles;
-            return View(PATH+"EditRole.cshtml",new Account { Id = user.Id, Email = user.Email, Role = userRoles.FirstOrDefault() ?? "User"});
+            return View(PATH + "EditRole.cshtml", new Account
+            {
+                Id = user.Id,
+                Email = user.Email ?? string.Empty,
+                Role = userRoles.FirstOrDefault() ?? "User"
+            });
         }
 
         [HttpPost]
