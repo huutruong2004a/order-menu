@@ -21,7 +21,7 @@
             app.MapControllerRoute(
                 name: "Cart_Checkout",
                 pattern: "DishCart/Checkout",
-                defaults: new { controller = "DishCart", action = "Checkout" });
+                defaults: new { controller = "DishCart", action = "Checkout" });          
         }
     }
 }

@@ -8,20 +8,12 @@
 
 <div class="row">
     <div class="col-md-6">
-        <form asp-controller="CheckoutDish" asp-action="Checkout" method="post" enctype="multipart/form-data">
-            @* Hiển thị lỗi tổng hợp *@
+        <form asp-controller="DishCart" asp-action="Checkout" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            @* Dropdown chọn bàn *@
-            <div class="form-group mb-3">
-                <label asp-for="TableId" class="control-label">Chọn bàn</label>
-                <select asp-for="TableId" class="form-select" asp-items="ViewBag.Tables">
-                    <option value="">-- Vui lòng chọn bàn --</option>
-                </select>
-                <span asp-validation-for="TableId" class="text-danger"></span>
-            </div>
+            <!-- Trường ẩn cho TableId -->
+            <input asp-for="TableId" type="hidden" />
 
-            @* Trường ghi chú *@
             <div class="form-group mb-3">
                 <label asp-for="Note" class="control-label">Ghi chú</label>
                 <textarea asp-for="Note" class="form-control"></textarea>
@@ -29,8 +21,9 @@
             </div>
 
             <div class="form-group">
-                <button type="submit" class="btn btn-primary">Place Order</button>
-                <a asp-controller="IndexCart" asp-action="Index" class="btn btn-secondary">Quay lại giỏ hàng</a>
+                <!-- Nút "Đặt hàng" gửi biểu mẫu và kích hoạt quá trình thanh toán -->
+                <button type="submit" class="btn btn-primary">Đặt hàng</button>
+                <a asp-controller="DishCart" asp-action="Index" class="btn btn-secondary">Quay lại giỏ hàng</a>
             </div>
         </form>
     </div>

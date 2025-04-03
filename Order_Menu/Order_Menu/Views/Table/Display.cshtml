@@ -1,4 +1,5 @@
-﻿@model Order_Menu.Models.TableMenu
+﻿@using Order_Menu.Extensions
+@model Order_Menu.Models.TableMenu
 
 @{
     ViewData["Title"] = "Details";
@@ -106,7 +107,7 @@
                                                                     <input type="hidden" name="quantity" value="1" />
                                                                     <!-- Thêm span để hiển thị số lượng -->
                                                                     <span class="dish-quantity" data-dish-id="@dish.Id" style="margin-left: 5px; font-size: 14px; color: #4CAF50;">0</span>
-                                                                </form>
+                                                                </form>                                                                
                                                             </div>
                                                         </div>
                                                     </td>
@@ -123,7 +124,10 @@
         }
     </div>
 </div>
-
+@* <div>
+    <!-- Ví dụ: Nút để đi đến thanh toán -->
+    <a asp-controller="DisplayTable" asp-action="GoToCheckout" asp-route-id="@Model.Id" class="btn btn-primary">Thanh toán</a>
+</div> *@
 @section Scripts {
     <script>
         document.addEventListener('DOMContentLoaded', function() {
