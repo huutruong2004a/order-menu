@@ -15,6 +15,7 @@ namespace Order_Menu.Repositories.DishRepository
 
         public async Task AddAsync(Dish dish)
         {
+            dish.Slug = SlugHelper.GenerateSlug(dish.Name);
             _context.Dishes.Add(dish);
             await _context.SaveChangesAsync();
         }

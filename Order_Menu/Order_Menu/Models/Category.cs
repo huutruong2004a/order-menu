@@ -8,6 +8,7 @@ namespace Order_Menu.Models
 
         [Required, StringLength(50)]
         public required string Name { get; set; }
+        public string? Slug { get; set; }
 
         public List<Dish>? Dishes { get; set; }
     }

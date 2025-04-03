@@ -42,9 +42,9 @@
                     <td>@(dish.IsAvailable ? "Còn hàng" : "Hết hàng")</td>
                     <td>@(dish.IsBestSeller ? "🔥" : "❌")</td>
                      <td> 
-                        <a class="btn btn-warning" asp-controller="DishUpdate" asp-action="Update" asp-route-id="@dish.Id">Sửa</a>
+                        <a class="btn btn-warning" asp-controller="DishUpdate" asp-action="Update"  asp-route-id="@dish.Id">Sửa</a>
                         <a class="btn btn-danger" asp-controller="DishDelete" asp-action="Delete" asp-route-id="@dish.Id">Xóa</a>
-                        <a class="btn btn-warning" asp-controller="DishDetail" asp-action="Details" asp-route-id="@dish.Id">Chi Tiết</a>
+                        <a class="btn btn-warning" asp-controller="DishDetail" asp-action="Details" asp-route-slug="@dish.Slug" >Chi Tiết</a>
                     </td> 
                 </tr>
             }

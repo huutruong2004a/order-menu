@@ -243,9 +243,12 @@ namespace Order_Menu.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
                 });
 
             modelBuilder.Entity("Order_Menu.Models.Dish", b =>
@@ -280,11 +283,14 @@ namespace Order_Menu.Data.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Dishes", (string)null);
+                    b.ToTable("Dishes");
                 });
 
             modelBuilder.Entity("Order_Menu.Models.DishImage", b =>
@@ -306,7 +312,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("DishId");
 
-                    b.ToTable("DishImages", (string)null);
+                    b.ToTable("DishImages");
                 });
 
             modelBuilder.Entity("Order_Menu.Models.Order", b =>
@@ -332,6 +338,9 @@ namespace Order_Menu.Data.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -346,7 +355,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("TableId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("Order_Menu.Models.OrderDetail", b =>
@@ -369,7 +378,7 @@ namespace Order_Menu.Data.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<int>("TableId")
+                    b.Property<int?>("TableId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("UnitPrice")
@@ -381,7 +390,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasIndex("TableId");
 
-                    b.ToTable("OrderDetails", (string)null);
+                    b.ToTable("OrderDetails");
                 });
 
             modelBuilder.Entity("Order_Menu.Models.TableMenu", b =>
@@ -395,6 +404,9 @@ namespace Order_Menu.Data.Migrations
                     b.Property<string>("QRCode")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Slug")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -405,7 +417,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tables", (string)null);
+                    b.ToTable("Tables");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -500,9 +512,7 @@ namespace Order_Menu.Data.Migrations
 
                     b.HasOne("Order_Menu.Models.Order", "Order")
                         .WithMany("OrderDetails")
-                        .HasForeignKey("TableId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("TableId");
 
                     b.Navigation("Dish");
 

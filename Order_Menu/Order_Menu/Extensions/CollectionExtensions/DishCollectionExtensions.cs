@@ -1,6 +1,6 @@
 ﻿using Order_Menu.Repositories.DishRepository;
 using Order_Menu.Repositories.Interfaces.DishRepository;
-using Microsoft.Extensions.DependencyInjection;
+using Order_Menu.Repositories.Interfaces.IDishrepository;
 
 namespace Order_Menu.Extensions.CollectionExtensions
 {
@@ -13,6 +13,8 @@ namespace Order_Menu.Extensions.CollectionExtensions
             services.AddScoped<IDishDelete, DishDelete>();
             services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
             services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
+            services.AddScoped<IDishGetBySlugAsync, DishGetBySlugAsync>();
+
 
             return services; 
         }

@@ -20,6 +20,8 @@ namespace Order_Menu.Models
 
         public int CategoryId { get; set; }
 
+        public string? Slug { get; set; }
+
         public Category? Category { get; set; }
         public bool IsAvailable { get; set; }
         public bool IsBestSeller { get; set; }
