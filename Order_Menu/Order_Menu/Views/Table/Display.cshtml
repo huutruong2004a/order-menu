@@ -28,9 +28,24 @@
         </dd>
     </dl>
 </div> *@
+<form class="d-flex" asp-controller="DishCart" asp-action="Index" method="post">
+    <button class="btn" type="submit"
+            style="border-radius: 50%; width: 50px; height: 50px; padding: 0;
+                   display: flex; align-items: center; justify-content: center;
+                   background-color: white; color: black; border: 2px solid #4CAF50;
+                   font-size: 18px; transition: 0.3s; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
+        <!-- Biểu tượng giỏ hàng từ Bootstrap Icons -->
+        <i class="bi-cart-fill" style="color: black;"></i>
+        <!-- Số lượng món trong giỏ hàng (hiện thị khi có món) -->
+        <span id="cart-count" style="position: absolute; top: -5px; right: -5px; background: black; color: white; font-size: 12px; border-radius: 50%; padding: 2px 6px; font-weight: bold;">
+            0
+        </span>
+    </button>
+</form>
 
+<p>&nbsp;&nbsp;&nbsp;</p>
 <div class="mi-cay-container">
-
+    
     <div class="product-grid">
         @foreach (var dish in ViewBag.Dishes)
         {
@@ -60,13 +75,39 @@
                                                     <td style="vertical-align: top;">
                                                         <div class="product-item--description">@dish.Description</div>
                                                         <div class="product-item--price">
-                                                            @dish.Price
+                                                            @dish.Price.ToString("N0") VND
                                                         </div>
                                                     </td>
-                                                    <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                    @* <td style="width: 30px; vertical-align: bottom; text-align: right;">
                                                         <div class="btn-add-cart__container">
                                                             <div class="btn-add-cart">
                                                                 <button class="add-btn"><i class="fas fa-plus"></i></button>
+                                                            </div>
+                                                        </div>
+                                                    </td> *@
+                                                    <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                        <div class="btn-add-cart__container">
+                                                            <div class="btn-add-cart">
+                                                                @* <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
+                                                                    <button class="add-btn" type="submit">
+                                                                        <i class="fas fa-plus"></i>
+                                                                    </button>
+                                                                    <input type="hidden" name="dishId" value="@dish.Id" />
+                                                                    <!-- Có thể thêm các thông tin khác như số lượng, giá... -->
+                                                                </form> *@
+                                                                <!-- Khu vực hiển thị thông báo -->
+                                                                <div id="toast-notification" style="display: none; position: fixed; top: 20px; right: 20px; background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;">
+                                                                    <span id="toast-message"></span>
+                                                                </div>
+                                                                <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
+                                                                    <button class="btn add-btn" type="submit" data-dish-id="@dish.Id" data-quantity="1">
+                                                                        <i class="fas fa-plus"></i>
+                                                                    </button>
+                                                                    <input type="hidden" name="dishId" value="@dish.Id" />
+                                                                    <input type="hidden" name="quantity" value="1" />
+                                                                    <!-- Thêm span để hiển thị số lượng -->
+                                                                    <span class="dish-quantity" data-dish-id="@dish.Id" style="margin-left: 5px; font-size: 14px; color: #4CAF50;">0</span>
+                                                                </form>                                                                                                                              
                                                             </div>
                                                         </div>
                                                     </td>
@@ -139,3 +180,4 @@
         });
     </script>
 }
+<script src="~/js/AddToCart.js"></script>

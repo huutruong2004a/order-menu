@@ -22,11 +22,14 @@
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
-                </button>
-                <form class="d-flex" asp-area="" asp-controller="IndexCart" asp-action="Index" method="post">
-                    <button class="btn btn-outline-dark" type="submit">
-                        <i class="bi-cart-fill me-1"></i>
-                        Cart
+                </button>                
+                <form class="d-flex" asp-controller="DishCart" asp-action="Index" method="post">
+                    <button class="btn" type="submit"
+                            style="border-radius: 50%; width: 50px; height: 50px; padding: 0;
+                   display: flex; align-items: center; justify-content: center;
+                   background-color: #4CAF50; color: white; border: none;
+                   font-size: 18px; transition: 0.3s; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
+                        <i class="bi-cart-fill"></i>
                     </button>
                 </form>
                 <partial name="_LoginPartial" />
