@@ -1,26 +1,31 @@
-﻿@model ShoppingCart 
-  
-<h2>Your Cart</h2> 
-  
-<table> 
-    <tr> 
-        <th>Product</th> 
-        <th>Quantity</th> 
-        <th>Price</th> 
-        <th>Total</th> 
-    </tr> 
-    @foreach (var item in Model.Items) 
-    { 
-        <tr> 
-            <td>@item.Name</td> 
-            <td>@item.Quantity</td> 
-            <td>@item.Price</td> 
-            <td>@(item.Price * item.Quantity)</td> 
-            <td> 
-              <a asp-action="RemoveFromCart" asp-route-productId="@item.DishId">Remove</a> 
-            </td> 
-        </tr> 
-    } 
-</table> 
-<a asp-action="Checkout" class="btn btn-success m-2">Tới trang thanh 
-toán</a>
+﻿@model ShoppingCart
+
+<h2>Your Cart</h2>
+
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Quantity</td>
+            <td>@item.Price</td>
+            <td>@(item.Price * item.Quantity)</td>
+            <td>
+                <a asp-controller="DishCart" asp-action="RemoveFromCart" asp-route-dishId="@item.DishId">Remove</a>
+            </td>
+        </tr>
+    }
+</table>
+<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="1" class="btn btn-success m-2">
+    Quay về
+</a>
+<a asp-controller="DishCart" asp-action="Checkout" class="btn btn-success m-2">
+    Tới trang thanh
+    toán
+</a>
