@@ -34,7 +34,7 @@ build:
     - dotnet build ./Order_Menu/Order_Menu.sln --configuration Release
   artifacts:
     paths:
-      - bin/
+      - ./Order_Menu/Order_Menu/bin
     expire_in: 1 day
 
 test:
