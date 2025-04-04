@@ -1,4 +1,5 @@
 ﻿using Order_Menu.Repositories.DishRepository;
+using Order_Menu.Repositories.Implementations.DishRepository;
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using Order_Menu.Repositories.Interfaces.IDishrepository;
 
@@ -14,6 +15,7 @@ namespace Order_Menu.Extensions.CollectionExtensions
             services.AddScoped<IDishGetAllAsync, DishGetAllAsync>();
             services.AddScoped<IDishGetByIdAsync, DishGetByIdAsync>();
             services.AddScoped<IDishGetBySlugAsync, DishGetBySlugAsync>();
+            services.AddScoped<IDishGetNewestDishesAsync, DishGetNewestDishesAsync>();
 
 
             return services; 
