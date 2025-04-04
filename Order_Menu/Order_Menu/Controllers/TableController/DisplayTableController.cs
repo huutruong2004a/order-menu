@@ -14,15 +14,18 @@ namespace Order_Menu.Controllers.TableController
         private readonly ICategoryGetAllAsync _categoryRepository;
         private readonly IDishGetAllAsync _dishRepository;
         private readonly IGetByIdAsyncTable _getTableById;
+        private readonly IGetAllAsyncTable _tableRepository;
         private const string PATH = "~/Views/Table/";
-        public DisplayTableController(IGetByIdAsyncTable GetTableId, ICategoryGetAllAsync categoryRepository, IDishGetAllAsync dishRepository)
+        public DisplayTableController(IGetByIdAsyncTable GetTableId, ICategoryGetAllAsync categoryRepository, IDishGetAllAsync dishRepository, IGetAllAsyncTable tableRepository)
         {
             _getTableById = GetTableId;
             _categoryRepository = categoryRepository;
             _dishRepository = dishRepository;
+            _tableRepository = tableRepository;           
         }
         public async Task<IActionResult> Display(int id)
         {
+
             var category = await _categoryRepository.GetAllAsync();
             var dish = await _dishRepository.GetAllAsync();
             ViewBag.Category = category;
@@ -34,9 +37,10 @@ namespace Order_Menu.Controllers.TableController
             }
 
             // Lưu TableId vào session
-            HttpContext.Session.SetInt32("TableId", id);            
+            HttpContext.Session.SetInt32("TableId", id);
             return View(PATH + "Display.cshtml", table);
         }
+        
         // Thêm action để chuyển hướng đến Checkout với TableId
         public IActionResult GoToCheckout(int id)
         {

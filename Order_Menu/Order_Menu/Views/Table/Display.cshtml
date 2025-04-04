@@ -1,47 +1,43 @@
-﻿@using Order_Menu.Extensions
+﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using Order_Menu.Extensions
 @model Order_Menu.Models.TableMenu
 
 @{
     ViewData["Title"] = "Details";
     Layout = "~/Views/Shared/_LayoutMenu.cshtml";
 }
-
+@{
+    // Lấy TableId từ session, nếu không có thì mặc định là 0
+    var tableId = Context.Session.GetInt32("TableId") ?? 0;
+}
 @section Nav {
+    
     @foreach (var category in ViewBag.Category)
     {
         <li class="@(category.Id == 1 ? "active" : "")">
             <a href="#@category.Id">@category.Name</a>
         </li>
-    }
+    }   
 }
-<h1>Bàn @Html.DisplayFor(model => model.TableNumber)</h1>
-<hr />
-<p>&nbsp;&nbsp;&nbsp;</p>
-@* <div>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.TableNumber)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.TableNumber)
-        </dd>
-    </dl>
-</div> *@
-<form class="d-flex" asp-controller="DishCart" asp-action="Index" method="post">
-    <button class="btn" type="submit"
-            style="border-radius: 50%; width: 50px; height: 50px; padding: 0;
-                   display: flex; align-items: center; justify-content: center;
-                   background-color: white; color: black; border: 2px solid #4CAF50;
-                   font-size: 18px; transition: 0.3s; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
-        <!-- Biểu tượng giỏ hàng từ Bootstrap Icons -->
+@section Cart{
+    <a asp-controller="DishCart" asp-action="Index" asp-route-tableId="@tableId" class="btn"
+       style="border-radius: 50%; width: 50px; height: 50px; padding: 0;
+          display: flex; align-items: center; justify-content: center;
+          background-color: white; color: black; border: 2px solid #4CAF50;
+          font-size: 18px; transition: 0.3s; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
         <i class="bi-cart-fill" style="color: black;"></i>
-        <!-- Số lượng món trong giỏ hàng (hiện thị khi có món) -->
         <span id="cart-count" style="position: absolute; top: -5px; right: -5px; background: black; color: white; font-size: 12px; border-radius: 50%; padding: 2px 6px; font-weight: bold;">
             0
         </span>
-    </button>
-</form>
+    </a>
+    <script src="~/js/AddToCart.js"></script>
+}
+
+<h1>Bàn @Html.DisplayFor(model => model.TableNumber)</h1>
+<hr />
+<p>&nbsp;&nbsp;&nbsp;</p>
+
+
 
 <p>&nbsp;&nbsp;&nbsp;</p>
 <div class="mi-cay-container">
@@ -78,23 +74,11 @@
                                                             @dish.Price.ToString("N0") VND
                                                         </div>
                                                     </td>
-                                                    @* <td style="width: 30px; vertical-align: bottom; text-align: right;">
-                                                        <div class="btn-add-cart__container">
-                                                            <div class="btn-add-cart">
-                                                                <button class="add-btn"><i class="fas fa-plus"></i></button>
-                                                            </div>
-                                                        </div>
-                                                    </td> *@
+
                                                     <td style="width: 30px; vertical-align: bottom; text-align: right;">
                                                         <div class="btn-add-cart__container">
                                                             <div class="btn-add-cart">
-                                                                @* <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
-                                                                    <button class="add-btn" type="submit">
-                                                                        <i class="fas fa-plus"></i>
-                                                                    </button>
-                                                                    <input type="hidden" name="dishId" value="@dish.Id" />
-                                                                    <!-- Có thể thêm các thông tin khác như số lượng, giá... -->
-                                                                </form> *@
+
                                                                 <!-- Khu vực hiển thị thông báo -->
                                                                 <div id="toast-notification" style="display: none; position: fixed; top: 20px; right: 20px; background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;">
                                                                     <span id="toast-message"></span>
@@ -107,7 +91,7 @@
                                                                     <input type="hidden" name="quantity" value="1" />
                                                                     <!-- Thêm span để hiển thị số lượng -->
                                                                     <span class="dish-quantity" data-dish-id="@dish.Id" style="margin-left: 5px; font-size: 14px; color: #4CAF50;">0</span>
-                                                                </form>                                                                
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </td>
@@ -183,4 +167,4 @@
         });
     </script>
 }
-<script src="~/js/AddToCart.js"></script>
+

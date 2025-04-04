@@ -1,33 +1,73 @@
 ﻿@model ShoppingCart
-
-<h2>Giỏ hàng của bạn</h2>
-
-<table>
-    <tr>
-        <th>Sản phẩm</th>
-        <th>Số lượng</th>
-        <th>Giá</th>
-        <th>Tổng cộng</th>
-    </tr>
-    @foreach (var item in Model.Items)
-    {
-        <tr>
-            <td>@item.Name</td>
-            <td>@item.Quantity</td>
-            <td>@item.Price</td>
-            <td>@(item.Price * item.Quantity)</td>
-            <td>
-                <a asp-controller="DishCart" asp-action="RemoveFromCart" asp-route-dishId="@item.DishId">Xóa</a>
-            </td>
-        </tr>
-    }
-</table>
+@{
+    Layout = "~/Views/Shared/_LayoutCart.cshtml";
+    ViewData["Title"] = "Giỏ hàng";
+}
 @{
     var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có
 }
-<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-success m-2">
-    Quay về
-</a>
-<a asp-controller="DishCart" asp-action="Checkout" asp-route-tableId="@tableId" class="btn btn-success m-2">
-    Tới trang thanh toán
-</a>
+<div class="cart-container">
+    <!-- Header -->
+    <div class="cart-header">
+        <div class="header-left">
+            
+            <a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="back-link">
+                <svg class="back-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            </a>
+            <h1 class="header-title">Các món đang chọn</h1>
+        </div>
+        <a asp-controller="DishCart" asp-action="ClearCart" class="clear-cart">Xóa giỏ</a>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="cart-items">
+        @foreach (var item in Model.Items)
+        {
+            <div class="cart-item">
+                <img class="item-image" src="@(string.IsNullOrEmpty(item.Slug) ? $"/images/dishes/{item.DishId}.jpg" : item.Slug)"
+                     alt="@item.Name"
+                     onerror="this.src='/images/placeholder.jpg'">
+                <div class="item-details">
+                    <div class="item-top-row">
+                        <span class="item-name">@item.Quantity × @item.Name</span>
+                        <a asp-controller="DishCart" asp-action="RemoveFromCart" asp-route-dishId="@item.DishId" class="remove-link">
+                            <svg class="remove-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 6 6 18"></path>
+                                <path d="m6 6 12 12"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="item-bottom-row">
+                        <span class="item-price">@item.Price.ToString("N0")</span>
+                        <a asp-controller="DishCart" asp-action="EditCartItem" asp-route-dishId="@item.DishId" class="edit-button">Chỉnh sửa</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Footer -->
+    <div class="cart-footer">
+        <div class="total-row">
+            <span class="total-label">Tổng tiền</span>
+            <span class="total-amount">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0")</span>
+        </div>
+        @* @{
+            var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có
+        } *@
+        <div class="footer-buttons">
+            <a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-back">
+                Quay về
+            </a>
+            <a asp-controller="DishCart" asp-action="Checkout" asp-route-tableId="@tableId" class="btn btn-checkout">
+                Xác nhận gọi món
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Đường dẫn CSS & JavaScript -->
+<link href="~/css/cart-styles.css" rel="stylesheet" />
+<script src="~/js/cart.js"></script>

@@ -22,10 +22,11 @@ namespace Order_Menu.Repositories.Implementations.TableRepository
               .Include(p => p.Orders)
               .FirstAsync(p => p.Id == id);
             }
-            catch (InvalidOperationException ex) 
+            catch (InvalidOperationException ex)
             {
                 throw new KeyNotFoundException($"Bàn số {id} không tồn tại.", ex);
             }
+
         }
 
     }
