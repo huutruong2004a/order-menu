@@ -20,6 +20,7 @@ namespace Order_Menu.Models
         public string? Feedback { get; set; } // Phản hồi từ khách
         [ForeignKey("TableId")]
         [ValidateNever]
-        public  ICollection<OrderDetail> ? OrderDetails { get; set; } // Chi tiết đơn hàng
+        /*public  ICollection<OrderDetail> ? OrderDetails { get; set; } // Chi tiết đơn hàng*/
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>(); // Không nullable, khởi tạo mặc định
     }
 }

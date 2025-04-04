@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Newtonsoft.Json;
 using Order_Menu.Data;
 using Order_Menu.Extensions;
 using Order_Menu.Models;
@@ -28,6 +30,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
         public async Task<IActionResult> AddToCart(int dishId, int quantity, int tableId)
         {
 
+            
             try
             {
                 var dish = await GetProductFromDatabase(dishId);
@@ -41,13 +44,16 @@ namespace Order_Menu.Controllers.ShoppingCartController
                     DishId = dish.Id,
                     Name = dish.Name,
                     Price = dish.Price,
-                    Quantity = quantity
+                    Quantity = quantity,
+                    Slug = dish.ImageUrl
                 };
 
-                var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
+                
+                var cartKey = GetCartSessionKey();
+                var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey) ?? new ShoppingCart();
                 cart.AddItem(cartItem);
 
-                HttpContext.Session.SetObjectAsJson("Cart", cart);
+                HttpContext.Session.SetObjectAsJson(cartKey, cart);
 
                 var updatedItem = cart.Items.FirstOrDefault(item => item.DishId == dishId);
                 int updatedQuantity = updatedItem?.Quantity ?? quantity;
@@ -73,23 +79,29 @@ namespace Order_Menu.Controllers.ShoppingCartController
             return dish ;
         }
 
-        public IActionResult Index()
+        
+        public IActionResult Index(int? tableId)
         {
-            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ??
-new ShoppingCart();
+            if (tableId.HasValue)
+            {
+                HttpContext.Session.SetInt32("TableId", tableId.Value);
+            }
+
+            var cartKey = GetCartSessionKey();
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey) ?? new ShoppingCart();
             return View("~/Views/Cart/Index.cshtml", cart);
         }
 
         public IActionResult RemoveFromCart(int dishId)
         {
-            // Lấy TableId từ session
-            var tableId = HttpContext.Session.GetInt32("TableId") ?? 1;
-            string cartKey = $"Cart_Table_{tableId}";
+            
+            var cartKey = GetCartSessionKey();
             var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey);
-
             if (cart is not null)
             {
                 cart.RemoveItem(dishId);
+
+                // Lưu lại giỏ hàng vào Session sau khi đã xóa mục 
                 HttpContext.Session.SetObjectAsJson(cartKey, cart);
             }
 
@@ -98,7 +110,9 @@ new ShoppingCart();
 
         public IActionResult Checkout(int? tableId)
         {
-            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart") ?? new ShoppingCart();
+           
+            var cartKey = GetCartSessionKey();
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey) ?? new ShoppingCart();
             if (cart.Items.Count == 0)
             {
                 return RedirectToAction("Index");
@@ -122,8 +136,9 @@ new ShoppingCart();
         [HttpPost]
         public async Task<IActionResult> Checkout(Order order)
         {
-
-            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>("Cart");
+            
+            var cartKey = GetCartSessionKey();
+            var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(cartKey);
             if (cart == null || !cart.Items.Any())
             {
                 return RedirectToAction("Index");
@@ -137,6 +152,7 @@ new ShoppingCart();
                 return View(order);
             }
 
+            
             order.OrderDate = DateTime.UtcNow;
             order.Status = "Pending";
             order.TotalAmount = cart.Items.Sum(i => i.Price * i.Quantity);
@@ -152,7 +168,7 @@ new ShoppingCart();
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
 
-            HttpContext.Session.Remove("Cart");
+            HttpContext.Session.Remove(cartKey);
 
             // Chuyển hướng đến trang xác nhận với order.Id
             return RedirectToAction("OrderCompleted", new { id = order.Id });
@@ -171,6 +187,23 @@ new ShoppingCart();
             }
 
             return View("~/Views/Cart/OrderCompleted.cshtml", order);
+
         }
+
+
+        //Lấy key Session theo TableId
+        private string GetCartSessionKey()
+        {
+            var tableId = HttpContext.Session.GetInt32("TableId") ?? 0;
+            return $"Cart_Table_{tableId}";
+        }
+        public IActionResult ClearCart()
+        {
+            var cartKey = GetCartSessionKey();
+            HttpContext.Session.Remove(cartKey); // Xóa toàn bộ giỏ hàng khỏi session
+
+            return RedirectToAction("Index"); // Quay về trang giỏ hàng
+        }
+
     }
 }

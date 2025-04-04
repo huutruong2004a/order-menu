@@ -6,7 +6,7 @@
 
 <h2>Hoàn tất đơn hàng</h2>
 
-<p>Cảm ơn bạn đã đặt hàng! Số đơn hàng của bạn là: <strong>@Model.Id</strong></p>
+<p>Cảm ơn bạn đã đặt hàng!</p>
 
 <h3>Chi tiết đơn hàng</h3>
 <p><strong>Số bàn:</strong> @Model.TableId</p>
@@ -39,5 +39,7 @@ else
 {
     <p>Không có món nào trong đơn hàng này.</p>
 }
-
-<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="1" class="btn btn-primary">Quay lại trang chủ</a>
+@{
+    var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có
+}
+<a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-primary">Quay lại trang chủ</a>

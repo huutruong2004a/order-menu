@@ -23,7 +23,7 @@
             <div class="form-group">
                 <!-- Nút "Đặt hàng" gửi biểu mẫu và kích hoạt quá trình thanh toán -->
                 <button type="submit" class="btn btn-primary">Đặt hàng</button>
-                <a asp-controller="DishCart" asp-action="Index" class="btn btn-secondary">Quay lại giỏ hàng</a>
+                <a asp-controller="DishCart" asp-action="Index" asp-route-tableid="@Model.TableId" class="btn btn-secondary">Quay lại giỏ hàng</a>
             </div>
         </form>
     </div>
