@@ -45,12 +45,8 @@
                 <h2>Món mới phải thử</h2>
                 <div class="badge new">NEW</div>
             </div>
-            <div class="food-card">
-                <div class="food-info">
-                    @RenderSection("New Dishesr", required: false)
-                </div>
-                <button class="add-btn"><i class="fas fa-plus"></i></button>
-            </div>
+            <div class="product-grid">
+                @RenderSection("New_Dishes", required: false)
             </div>
         </section>
 
@@ -73,7 +69,7 @@
 
         <!-- Spicy Noodles Category -->
         <section class="mi-cay-section">
-            @RenderBody()
+                    @RenderBody()
         </section>
     </main>
     <script src="~/js/component.js"></script>

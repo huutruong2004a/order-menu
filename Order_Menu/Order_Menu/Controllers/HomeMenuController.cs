@@ -2,6 +2,7 @@
 using Order_Menu.Repositories.DishRepository;
 using Order_Menu.Repositories.Interfaces.DishRepository;
 using Order_Menu.Repositories.Interfaces.ICategoryRepository;
+using Order_Menu.Repositories.Interfaces.IDishrepository;
 
 namespace Order_Menu.Controllers
 {
@@ -9,10 +10,12 @@ namespace Order_Menu.Controllers
     {
         private readonly ICategoryGetAllAsync _categoryRepository;
         private readonly IDishGetAllAsync _dishRepository;
-        public HomeMenuController(IDishGetAllAsync dishRepository, ICategoryGetAllAsync category)
+        private readonly IDishGetNewestDishesAsync _dishGetNewestDishesAsync;
+        public HomeMenuController(IDishGetAllAsync dishRepository, ICategoryGetAllAsync category, IDishGetNewestDishesAsync getnewDish)
         {
             _dishRepository = dishRepository;
             _categoryRepository = category;
+            _dishGetNewestDishesAsync = getnewDish;
         }
 
         //Hiển thị danh sách sản phẩm
@@ -20,7 +23,9 @@ namespace Order_Menu.Controllers
         {
             var category = await _categoryRepository.GetAllAsync();
             var dish = await _dishRepository.GetAllAsync();
+            var newestDishes = await _dishGetNewestDishesAsync.GetNewestDishesAsync(4);
             ViewBag.Category = category;
+            ViewBag.NewestDishes = newestDishes;
             return View(dish);
         }
     }
