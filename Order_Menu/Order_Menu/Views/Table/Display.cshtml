@@ -11,15 +11,19 @@
     var tableId = Context.Session.GetInt32("TableId") ?? 0;
 }
 @section Nav {
-    
-    @foreach (var category in ViewBag.Category)
-    {
-        <li class="@(category.Id == 1 ? "active" : "")">
-            <a href="#@category.Id">@category.Name</a>
+    <ul class="categories">
+        <li class="active">
+            <a href="#bestseller-section">Top</a>
         </li>
-    }   
+        @foreach (var category in ViewBag.Category)
+        {
+            <li>
+                <a href="#category-@category.Id">@category.Name</a>
+            </li>
+        }
+    </ul>
 }
-@section Cart{
+@section Cart {
     <a asp-controller="DishCart" asp-action="Index" asp-route-tableId="@tableId" class="btn"
        style="border-radius: 50%; width: 50px; height: 50px; padding: 0;
           display: flex; align-items: center; justify-content: center;
@@ -37,134 +41,219 @@
 <hr />
 <p>&nbsp;&nbsp;&nbsp;</p>
 
-
-
-<p>&nbsp;&nbsp;&nbsp;</p>
 <div class="mi-cay-container">
+    @{
+        // Lấy danh sách các danh mục
+        var categories = ViewBag.Category;
 
-    <div class="product-grid">
-        @foreach (var dish in ViewBag.Dishes)
+        // Tạo dictionary để lưu trữ món ăn theo danh mục
+        var dishesByCategory = new Dictionary<int, List<dynamic>>();
+
+        // Nhóm các món ăn theo danh mục một cách thủ công
+        foreach (var dish in ViewBag.Dishes)
         {
-            <div class="component__product-item-list" data-category="@dish.CategoryId">
-                <div class="component__touchable no-over">
-                    <div style="z-index: 1;">
-                        <table style="width: 100%;">
-                            <tbody>
-                                <tr>
-                                    <td style="width: 70px;">
-                                        <div class="product-item--image--border">
-                                            <div class="product-item--image">
-                                                @if (!string.IsNullOrEmpty(dish.ImageUrl))
-                                                {
-                                                    <img src="@Url.Content(dish.ImageUrl)" alt="@dish.Name" class="product-img" />
-                                                }
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="product-item--name">
-                                            @dish.Name
-                                        </div>
-                                        <table style="width: 100%;">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="vertical-align: top;">
-                                                        <div class="product-item--description">@dish.Description</div>
-                                                        <div class="product-item--price">
-                                                            @dish.Price.ToString("N0") VND
-                                                        </div>
-                                                    </td>
+            int categoryId = dish.CategoryId;
+            if (!dishesByCategory.ContainsKey(categoryId))
+            {
+                dishesByCategory[categoryId] = new List<dynamic>();
+            }
+            dishesByCategory[categoryId].Add(dish);
+        }
+    }
 
-                                                    <td style="width: 30px; vertical-align: bottom; text-align: right;">
-                                                        <div class="btn-add-cart__container">
-                                                            <div class="btn-add-cart">
+    @foreach (var category in categories)
+    {
+        <div id="category-@category.Id" class="category-section">
+            <h2 class="category-title">@category.Name</h2>
 
-                                                                <!-- Khu vực hiển thị thông báo -->
-                                                                <div id="toast-notification" style="display: none; position: fixed; top: 20px; right: 20px; background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;">
-                                                                    <span id="toast-message"></span>
-                                                                </div>
-                                                                <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
-                                                                    <button class="btn add-btn" type="submit" data-dish-id="@dish.Id" data-quantity="1">
-                                                                        <i class="fas fa-plus"></i>
-                                                                    </button>
-                                                                    <input type="hidden" name="dishId" value="@dish.Id" />
-                                                                    <input type="hidden" name="quantity" value="1" />
-                                                                    <!-- Thêm span để hiển thị số lượng -->
-                                                                    <span class="dish-quantity" data-dish-id="@dish.Id" style="margin-left: 5px; font-size: 14px; color: #4CAF50;">0</span>
-                                                                </form>
-                                                            </div>
+            <div class="product-grid">
+                @if (dishesByCategory.ContainsKey(category.Id))
+                {
+                    @foreach (var dish in dishesByCategory[category.Id])
+                    {
+                        <div class="component__product-item-list" data-category="@dish.CategoryId">
+                            <div class="component__touchable no-over">
+                                <div style="z-index: 1;">
+                                    <table style="width: 100%;">
+                                        <tbody>
+                                            <tr>
+                                                <td style="width: 70px;">
+                                                    <div class="product-item--image--border">
+                                                        <div class="product-item--image">
+                                                            @if (!string.IsNullOrEmpty(dish.ImageUrl))
+                                                            {
+                                                                <img src="@Url.Content(dish.ImageUrl)" alt="@dish.Name" class="product-img" />
+                                                            }
                                                         </div>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="product-item--name">
+                                                        @dish.Name
+                                                        @if (dish.IsBestSeller)
+                                                        {
+                                                            <i class="fas fa-star" style="color: #FFD700; font-size: 14px; margin-left: 5px;"></i>
+                                                        }
+                                                    </div>
+                                                    <table style="width: 100%;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="vertical-align: top;">
+                                                                    <div class="product-item--description">@dish.Description</div>
+                                                                    <div class="product-item--price">
+                                                                        @dish.Price.ToString("N0") VND
+                                                                    </div>
+                                                                </td>
+
+                                                                <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                                    <div class="btn-add-cart__container">
+                                                                        <div class="btn-add-cart">
+                                                                            <!-- Khu vực hiển thị thông báo -->
+                                                                            <div id="toast-notification" style="display: none; position: fixed; top: 20px; right: 20px; background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; z-index: 1000;">
+                                                                                <span id="toast-message"></span>
+                                                                            </div>
+                                                                            <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
+                                                                                <button class="btn add-btn" type="submit" data-dish-id="@dish.Id" data-quantity="1">
+                                                                                    <i class="fas fa-plus"></i>
+                                                                                </button>
+                                                                                <input type="hidden" name="dishId" value="@dish.Id" />
+                                                                                <input type="hidden" name="quantity" value="1" />
+                                                                            </form>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+@section New_Dishes {
+    @foreach (var product in ViewBag.NewestDishes)
+    {
+        <div class="component__product-item-list" data-category="@product.CategoryId">
+            <div class="component__touchable no-over">
+                <div style="z-index: 1;">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 70px;">
+                                    <div class="product-item--image--border">
+                                        <div class="product-item--image">
+                                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                            {
+                                                <img src="@Url.Content(product.ImageUrl)" alt="@product.Name" class="product-img" />
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-item--name">
+                                        @product.Name
+                                    </div>
+                                    <table style="width: 100%;">
+                                        <tbody>
+                                            <tr>
+                                                <td style="vertical-align: top;">
+                                                    <div class="product-item--description">@product.Description</div>
+                                                    <div class="product-item--price">
+                                                        @product.Price
+                                                    </div>
+                                                </td>
+                                                <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                    <div class="btn-add-cart__container">
+                                                        <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
+                                                            <button class="btn add-btn" type="submit" data-dish-id="@product.Id" data-quantity="1">
+                                                                <i class="fas fa-plus"></i>
+                                                            </button>
+                                                            <input type="hidden" name="dishId" value="@product.Id" />
+                                                            <input type="hidden" name="quantity" value="1" />
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        }
-    </div>
-</div>
-@* <div>
-    <!-- Ví dụ: Nút để đi đến thanh toán -->
-    <a asp-controller="DisplayTable" asp-action="GoToCheckout" asp-route-id="@Model.Id" class="btn btn-primary">Thanh toán</a>
-</div> *@
+        </div>
+    }
+}
+
+@section Top_Sellers {
+    @foreach (var dish in ViewBag.BestsellerDishes)
+    {
+        <div class="component__product-item-list" data-category="@dish.CategoryId">
+            <div class="component__touchable no-over">
+                <div style="z-index: 1;">
+                    <table style="width: 100%;">
+                        <tbody>
+                            <tr>
+                                <td style="width: 70px;">
+                                    <div class="product-item--image--border">
+                                        <div class="product-item--image">
+                                            @if (!string.IsNullOrEmpty(dish.ImageUrl))
+                                            {
+                                                <img src="@Url.Content(dish.ImageUrl)" alt="@dish.Name" class="product-img" />
+                                            }
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-item--name">
+                                        @dish.Name
+                                        @if (dish.IsBestSeller)
+                                        {
+                                            <i class="fas fa-star" style="color: #FFD700; font-size: 14px; margin-left: 5px;"></i>
+                                        }
+                                    </div>
+                                    <table style="width: 100%;">
+                                        <tbody>
+                                            <tr>
+                                                <td style="vertical-align: top;">
+                                                    <div class="product-item--description">@dish.Description</div>
+                                                    <div class="product-item--price">
+                                                        @dish.Price.ToString("N0") VND
+                                                    </div>
+                                                </td>
+                                                <td style="width: 30px; vertical-align: bottom; text-align: right;">
+                                                    <div class="btn-add-cart__container">
+                                                        <form class="d-flex" asp-controller="DishCart" asp-action="AddToCart" method="post" id="add-to-cart-form">
+                                                            <button class="btn add-btn" type="submit" data-dish-id="@dish.Id" data-quantity="1">
+                                                                <i class="fas fa-plus"></i>
+                                                            </button>
+                                                            <input type="hidden" name="dishId" value="@dish.Id" />
+                                                            <input type="hidden" name="quantity" value="1" />
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>   
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+}
 @section Scripts {
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Lấy tất cả các liên kết danh mục
-            const categoryLinks = document.querySelectorAll('.categories a');
-
-            // Thêm sự kiện click cho mỗi liên kết
-            categoryLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-
-                    // Xóa class active từ tất cả các liên kết
-                    categoryLinks.forEach(item => {
-                        item.parentElement.classList.remove('active');
-                    });
-
-                    // Thêm class active cho liên kết được nhấp
-                    this.parentElement.classList.add('active');
-
-                    // Lấy ID của danh mục từ href
-                    const categoryId = this.getAttribute('href').substring(1);
-
-                    // Hiển thị sản phẩm theo danh mục (bạn cần thêm logic này)
-                    filterProductsByCategory(categoryId);
-                });
-            });
-
-            // Hàm lọc sản phẩm theo danh mục
-            function filterProductsByCategory(categoryId) {
-                // Lấy tất cả các sản phẩm
-                const products = document.querySelectorAll('.component__product-item-list');
-
-                // Nếu categoryId là 'all', hiển thị tất cả sản phẩm
-                if (categoryId === 'all') {
-                    products.forEach(product => {
-                        product.style.display = 'block';
-                    });
-                    return;
-                }
-
-                // Lọc sản phẩm theo danh mục
-                products.forEach(product => {
-                    // Lấy danh mục của sản phẩm (bạn cần thêm data-category vào mỗi sản phẩm)
-                    const productCategory = product.getAttribute('data-category');
-
-                    if (productCategory === categoryId) {
-                        product.style.display = 'block';
-                    } else {
-                        product.style.display = 'none';
-                    }
-                });
-            }
-        });
-    </script>
+    <script src="~/js/NavCategory2.js"></script>
 }
 
