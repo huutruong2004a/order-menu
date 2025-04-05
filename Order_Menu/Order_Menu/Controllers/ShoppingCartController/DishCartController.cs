@@ -175,7 +175,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
         }
 
 
-        [Authorize(Roles = "Staff,Manager")]
+        [Authorize(Roles = "Staff,Manager, Admin")]
         // Hiển thị tất cả đơn hàng cho nhân viên / quản lý
         public IActionResult AllOrders()
         {

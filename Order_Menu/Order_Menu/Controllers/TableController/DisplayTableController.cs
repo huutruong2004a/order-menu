@@ -49,7 +49,7 @@ namespace Order_Menu.Controllers.TableController
             return View(PATH + "Display.cshtml", table);
         }
         
-        // Thêm action để chuyển hướng đến Checkout với TableId
+        // action để chuyển hướng đến Checkout với TableId
         public IActionResult GoToCheckout(int id)
         {
             return RedirectToAction("Checkout", "DishCart", new { tableId = id });
