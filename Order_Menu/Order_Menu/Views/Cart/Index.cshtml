@@ -47,25 +47,22 @@
             </div>
         }
     </div>
+    <form asp-controller="DishCart" asp-action="QuickCheckout" method="post">
+        <input type="hidden" name="TableId" value="@tableId" />
 
-    <!-- Footer -->
-    <div class="cart-footer">
+        <div class="form-group mb-3">
+            <label for="Note">Ghi chú</label>
+            <textarea class="form-control" id="Note" name="Note"></textarea>
+        </div>
         <div class="total-row">
             <span class="total-label">Tổng tiền</span>
             <span class="total-amount">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0") VND</span>
         </div>
-        @* @{
-            var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có
-        } *@
         <div class="footer-buttons">
-            <a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-back">
-                Quay về
-            </a>
-            <a asp-controller="DishCart" asp-action="Checkout" asp-route-tableId="@tableId" class="btn btn-checkout">
-                Xác nhận gọi món
-            </a>
+            <a asp-controller="DisplayTable" asp-action="Display" asp-route-id="@tableId" class="btn btn-back">Quay về</a>
+            <button type="submit" class="btn btn-checkout">Đặt món</button>
         </div>
-    </div>
+    </form>  
 </div>
 
 <!-- Đường dẫn CSS & JavaScript -->
