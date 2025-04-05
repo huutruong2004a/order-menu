@@ -75,6 +75,8 @@ app.AccountRoute(); //route tài khoản
 app.TableRoute(); //route bàn
 
 app.CartRoute(); //route giỏ hàng
+
+app.OrderRoute(); //route trang chi tiết tất cả đơn hàng
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
