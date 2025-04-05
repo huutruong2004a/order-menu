@@ -52,7 +52,7 @@
     <div class="cart-footer">
         <div class="total-row">
             <span class="total-label">Tổng tiền</span>
-            <span class="total-amount">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0")</span>
+            <span class="total-amount">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0") VND</span>
         </div>
         @* @{
             var tableId = Context.Session.GetInt32("TableId") ?? 1; // Lấy TableId từ session, mặc định là 1 nếu không có

@@ -29,7 +29,7 @@
                 <tr>
                     <td>@(item.Dish != null ? item.Dish.Name : "Không xác định")</td>
                     <td>@item.Quantity</td>
-                    <td>@item.UnitPrice.ToString("C")</td>
+                    <td>@item.UnitPrice.ToString("N0") VND</td>
                 </tr>
             }
         </tbody>
