@@ -26,7 +26,7 @@
                 <tr>
                     @* <td>@dish.Id</td> *@
                     <td>@dish.Name</td>
-                    <td>@dish.Price.ToString("C")</td> 
+                    <td>@dish.Price.ToString("N0") VND</td> 
                     <td>
                         @if (!string.IsNullOrEmpty(dish.ImageUrl))
                         {
