@@ -20,6 +20,19 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.2" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\ShoppingCartController\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\ShoppingCartController\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\ShoppingCartController\" />
   </ItemGroup>
 
 </Project>

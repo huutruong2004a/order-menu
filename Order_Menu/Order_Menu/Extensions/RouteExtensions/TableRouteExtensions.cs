@@ -27,6 +27,10 @@
                 name: "table_display",
                 pattern: "/Table/Display/{id?}",
                 defaults: new { controller = "DisplayTable", action = "Display" });
+            app.MapControllerRoute(
+               name: "table_Dish_display",
+               pattern: "/Table/Display/{slug?}",
+               defaults: new { controller = "DishTableDetail", action = "Display" });
             //app.MapControllerRoute(
             //    name: "category_update",
             //    pattern: "{area:exists}/Category/Update/{id?}",

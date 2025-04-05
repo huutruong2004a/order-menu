@@ -32,12 +32,24 @@
                 <td>
                     <a asp-controller="Table" asp-action="Display" asp-route-id="@item.Id">Details</a> |
                     <a asp-controller="Table" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+                </td>
+                <td>
+                    <img src="@Url.Action("Generate", "QR", new { tableId = item.Id, area = "" })"
+                         alt="QR bàn @item.TableNumber" width="150" />
+                </td>
+                <td>
+                    <a class="btn btn-outline-success mt-2"
+                       href="@Url.Action("DownloadQR", "QR", new { tableId = item.Id, area = "" })">
+                        Tải QR PNG
+                    </a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $("#createTableBtn").click(function (e) {
@@ -53,6 +65,14 @@
                             <td>
                                 <a href='/Admin/Table/Display/${response.tableId}'>Details</a> |
                                 <a href='/Admin/Table/Delete/${response.tableId}'>Delete</a>
+                            </td>
+                            <td>
+                                <img src='/QR/Generate?tableId=${response.tableId}&area=' alt='QR bàn ${response.tableNumber}' width='150'/>
+                            </td>
+                            <td>
+                                <a class='btn btn-outline-success mt-2' href='/QR/DownloadQR?tableId=${response.tableId}&area='>
+                                    Tải QR PNG
+                                </a>
                             </td>
                         </tr>`
                     );
