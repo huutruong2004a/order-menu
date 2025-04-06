@@ -1,0 +1,165 @@
+﻿@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@using Order_Menu.Extensions
+@model Order_Menu.Models.TableMenu
+
+@{
+    Layout = "~/Views/Shared/_LayoutCart.cshtml";
+}
+@{
+    // Lấy TableId từ session, nếu không có thì mặc định là 0
+    var tableId = Context.Session.GetInt32("TableId") ?? 0;
+}
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="~/css/HomeCustom.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <!-- Restaurant info -->
+        <div class="restaurant-info">
+            
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Food image carousel -->
+            <div class="image-carousel">
+                <div class="carousel-container" id="carousel-container">
+                    <!-- Images will be loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- Dots indicator -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <!-- Dots will be generated via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Greeting -->
+            <!-- Greeting -->
+            <div class="greeting">
+                <p>
+                    <span id="current-time" class="current-time"></span>
+                    <span>✨</span> <span id="time-greeting">Chào buổi chiều</span> <span class="highlight">Quý khách</span> <span class="highlight">✓</span>
+                </p>
+                <p class="small">Chúng tôi sẽ trả đồ cho bạn tại bàn: <span class="table-number">@Html.DisplayFor(model => model.TableNumber)</span></p>
+            </div>
+
+            <!-- Points -->
+            <div class="points">
+                <p>Bạn có 0 điểm</p>
+                <span>🪙</span>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <button class="action-button" data-action="payment">
+                    <div class="icon-container">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span>Gọi thanh toán</span>
+                </button>
+
+                <button class="action-button" data-action="staff">
+                    <div class="icon-container">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <span>Gọi nhân viên</span>
+                </button>
+
+                <button class="action-button" data-action="rating">
+                    <div class="icon-container">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span>Đánh giá</span>
+                </button>
+            </div>
+
+            <!-- Menu button -->
+            <div class="menu-button-container">
+                <div class="menu-button-container">
+                    <button class="menu-button" onclick="window.location.href='@Url.Action("Display", "Table", new { id = tableId })'">
+                        <span>Xem Menu - Gọi món</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal overlay -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Payment modal -->
+        <div class="modal" id="payment-modal">
+            <button class="close-button">✕</button>
+            <div class="modal-content">
+                <h3>Gọi thanh toán</h3>
+                <p>Bạn muốn thanh toán bằng?</p>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="cash" name="payment-method" value="cash" checked>
+                        <label for="cash">
+                            <span class="emoji">💵</span>
+                            Tiền mặt
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="card" name="payment-method" value="card">
+                        <label for="card">
+                            <span class="emoji">💳</span>
+                            Thẻ ngân hàng
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="app" name="payment-method" value="app">
+                        <label for="app">
+                            <span class="emoji">📱</span>
+                            Ứng dụng điện thoại
+                        </label>
+                    </div>
+                </div>
+                <button class="submit-button">Gửi yêu cầu</button>
+            </div>
+        </div>
+
+        <!-- Staff modal -->
+        <div class="modal" id="staff-modal">
+            <button class="close-button">✕</button>
+            <div class="modal-content">
+                <h3>Gọi nhân viên</h3>
+                <p>Bạn muốn yêu cầu nhân viên làm gì?</p>
+                <textarea placeholder="Nhập yêu cầu của bạn..." rows="5"></textarea>
+                <button class="submit-button">Gửi yêu cầu</button>
+            </div>
+        </div>
+
+        <!-- Rating modal -->
+        <div class="modal" id="rating-modal">
+            <button class="close-button">✕</button>
+            <div class="modal-content">
+                <h3>Trải nghiệm của bạn ở nhà hàng hôm nay thế nào?</h3>
+                <div class="star-rating">
+                    <button class="star">★</button>
+                    <button class="star">★</button>
+                    <button class="star">★</button>
+                    <button class="star">★</button>
+                    <button class="star">★</button>
+                </div>
+                <div>
+                    <p>Bạn có điều gì chưa hài lòng phải không?</p>
+                    <textarea placeholder="Viết góp ý cho nhà hàng..."></textarea>
+                </div>
+                <p class="small-text">
+                    Nhà hàng rất trân trọng và mong muốn phản hồi lại đánh giá trên, bạn vui lòng để lại số điện thoại nhé
+                </p>
+                <div class="phone-input">
+                    <span>📱</span>
+                    <input type="tel" placeholder="Số điện thoại">
+                </div>
+                <button class="submit-button">Gửi đánh giá</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+<script src="~/js/HomeCustomer.js"></script>

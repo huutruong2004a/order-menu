@@ -15,15 +15,13 @@ namespace Order_Menu.Controllers.TableController
         private readonly ICategoryGetAllAsync _categoryRepository;
         private readonly IDishGetAllAsync _dishRepository;
         private readonly IGetByIdAsyncTable _getTableById;
-        private readonly IGetAllAsyncTable _tableRepository;
         private readonly IDishGetNewestDishesAsync _dishGetNewestDishesAsync;
         private const string PATH = "~/Views/Table/";
-        public DisplayTableController(IGetByIdAsyncTable GetTableId, IDishGetNewestDishesAsync getnewDish, ICategoryGetAllAsync categoryRepository, IDishGetAllAsync dishRepository, IGetAllAsyncTable tableRepository)
+        public DisplayTableController(IGetByIdAsyncTable GetTableId, IDishGetNewestDishesAsync getnewDish, ICategoryGetAllAsync categoryRepository, IDishGetAllAsync dishRepository)
         {
             _getTableById = GetTableId;
             _categoryRepository = categoryRepository;
             _dishRepository = dishRepository;
-            _tableRepository = tableRepository;
             _dishGetNewestDishesAsync = getnewDish;
 
         }
