@@ -205,7 +205,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
         }
 
         // POST: Đánh dấu hoàn thành đơn hàng
-        [HttpPost]
+        /*[HttpPost]
         public IActionResult MarkAsCompleted(int id)
         {
             var order = _context.Orders.FirstOrDefault(o => o.Id == id);
@@ -216,6 +216,155 @@ namespace Order_Menu.Controllers.ShoppingCartController
             }
 
             return RedirectToAction("AllOrders");
+        }*/
+        [HttpPost]
+        public IActionResult MarkAsCompleted(int id)
+        {
+            var order = _context.Orders
+                .Include(o => o.OrderDetails)
+                .ThenInclude(od => od.Dish) // Bao gồm Dish để lấy thông tin món ăn
+                .FirstOrDefault(o => o.Id == id);
+
+            if (order != null && order.Status != "Completed")
+            {
+                // Lưu thông tin chi tiết đơn hàng vào OrderHistory
+                var orderHistories = order.OrderDetails.Select(od => new OrderHistory
+                {
+                    OrderId = order.Id,
+                    DishName = od.Dish?.Name ?? "Unknown", // Lấy tên món ăn
+                    Quantity = od.Quantity,
+                    UnitPrice = od.UnitPrice,
+                    OrderDate = order.OrderDate,
+                    TotalAmount = od.Quantity * od.UnitPrice // Tổng tiền của từng món
+                }).ToList();
+
+                // Thêm vào bảng OrderHistories
+                _context.OrderHistories.AddRange(orderHistories);
+
+                // Đánh dấu đơn hàng là Completed
+                order.Status = "Completed";
+
+                // Xóa tất cả các OrderDetails liên quan
+                if (order.OrderDetails != null && order.OrderDetails.Any())
+                {
+                    _context.OrderDetails.RemoveRange(order.OrderDetails);
+                }
+
+                // Lưu thay đổi vào cơ sở dữ liệu
+                _context.SaveChanges();
+            }
+
+            return RedirectToAction("AllOrders");
+        }
+
+        [Authorize(Roles = "Manager")]
+        public IActionResult RevenueReport(string filterType = "DateRange", DateTime? startDate = null, DateTime? endDate = null, int? month = null, int? year = null, int? quarter = null)
+        {
+            // Mặc định: Nếu không có ngày bắt đầu hoặc kết thúc, lấy 30 ngày gần nhất
+            endDate ??= DateTime.UtcNow;
+            startDate ??= endDate.Value.AddDays(-30);
+
+            // Khởi tạo truy vấn cơ bản: Chỉ lấy các đơn hàng đã hoàn thành
+            var ordersQuery = _context.Orders
+                .Where(o => o.Status == "Completed");
+
+            var orderHistoriesQuery = _context.OrderHistories
+                .Where(oh => _context.Orders.Any(o => o.Id == oh.OrderId && o.Status == "Completed"));
+
+            // Áp dụng bộ lọc dựa trên filterType
+            switch (filterType)
+            {
+                case "DateRange": // Lọc theo khoảng ngày
+                    ordersQuery = ordersQuery.Where(o => o.OrderDate >= startDate && o.OrderDate <= endDate);
+                    orderHistoriesQuery = orderHistoriesQuery.Where(oh => oh.OrderDate >= startDate && oh.OrderDate <= endDate);
+                    break;
+
+                case "Day": // Lọc theo ngày cụ thể
+                    if (startDate.HasValue)
+                    {
+                        var selectedDate = startDate.Value.Date;
+                        ordersQuery = ordersQuery.Where(o => o.OrderDate.Date == selectedDate);
+                        orderHistoriesQuery = orderHistoriesQuery.Where(oh => oh.OrderDate.Date == selectedDate);
+                    }
+                    break;
+
+                case "Month": // Lọc theo tháng
+                    if (month.HasValue && year.HasValue)
+                    {
+                        ordersQuery = ordersQuery.Where(o => o.OrderDate.Month == month && o.OrderDate.Year == year);
+                        orderHistoriesQuery = orderHistoriesQuery.Where(oh => oh.OrderDate.Month == month && oh.OrderDate.Year == year);
+                    }
+                    break;
+
+                case "Year": // Lọc theo năm
+                    if (year.HasValue)
+                    {
+                        ordersQuery = ordersQuery.Where(o => o.OrderDate.Year == year);
+                        orderHistoriesQuery = orderHistoriesQuery.Where(oh => oh.OrderDate.Year == year);
+                    }
+                    break;
+
+                case "Quarter": // Lọc theo quý
+                    if (quarter.HasValue && year.HasValue)
+                    {
+                        var startMonth = (quarter.Value - 1) * 3 + 1;
+                        var endMonth = startMonth + 2;
+                        ordersQuery = ordersQuery.Where(o => o.OrderDate.Year == year && o.OrderDate.Month >= startMonth && o.OrderDate.Month <= endMonth);
+                        orderHistoriesQuery = orderHistoriesQuery.Where(oh => oh.OrderDate.Year == year && oh.OrderDate.Month >= startMonth && oh.OrderDate.Month <= endMonth);
+                    }
+                    break;
+            }
+
+            // Lấy dữ liệu
+            var orders = ordersQuery.ToList();
+            var orderHistories = orderHistoriesQuery.ToList();
+
+            // Tính tổng doanh thu
+            var totalRevenue = orders.Sum(o => o.TotalAmount);
+
+            // Tạo view model
+            var reportModel = new RevenueReportViewModel
+            {
+                FilterType = filterType,
+                StartDate = startDate ?? DateTime.MinValue,
+                EndDate = endDate ?? DateTime.MaxValue,
+                Month = month,
+                Year = year,
+                Quarter = quarter,
+                TotalRevenue = totalRevenue,
+                OrderHistories = orderHistories,
+                Orders = orders
+            };
+
+            return View("~/Views/Report/RevenueReport.cshtml", reportModel);
+        }
+
+        [Authorize(Roles = "Manager")] // Chỉ quản lý mới được xem chi tiết
+        public IActionResult ViewCompletedOrder(int id)
+        {
+            // Lấy thông tin đơn hàng
+            var order = _context.Orders
+                .Include(o => o.Table) // Bao gồm thông tin bàn
+                .FirstOrDefault(o => o.Id == id && o.Status == "Completed");
+
+            if (order == null)
+            {
+                return NotFound();
+            }
+
+            // Lấy danh sách lịch sử đơn hàng (thay thế cho OrderDetails đã bị xóa)
+            var orderHistories = _context.OrderHistories
+                .Where(oh => oh.OrderId == id)
+                .ToList();
+
+            // Tạo view model để truyền vào View
+            var viewModel = new CompletedOrderViewModel
+            {
+                Order = order,
+                OrderHistories = orderHistories
+            };
+
+            return View("~/Views/Order/ViewCompletedOrder.cshtml", viewModel);
         }
 
     }
