@@ -9,7 +9,8 @@ using Order_Menu.Repositories.Interfaces.ICategoryRepository;
 namespace Order_Menu.Areas.Admin.Controllers.CategoryController
 {
     [Area("Admin")]
-    [Authorize(Roles = SD.Role_Admin)]
+    [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager)]
+
     public class CategoryController: Controller
     {
         private readonly ICategoryGetAllAsync _category;

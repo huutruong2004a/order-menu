@@ -13,7 +13,8 @@ using Microsoft.AspNetCore.Authorization;
 namespace Order_Menu.Areas.Admin.Controllers.DishController
 {
     [Area("Admin")]
-    [Authorize(Roles = SD.Role_Admin)]
+    
+    [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager)]
     public class DishAddController : Controller
     {
         private readonly IDishAdd _dishAdd;
