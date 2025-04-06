@@ -14,10 +14,14 @@
 </head>
 <body>
     <!-- Header -->
+
     <header class="header">
         <div class="container">
             <div class="header-top">
-                <a href="/" class="home-icon">
+                @{
+                    var tableId = Context.Session.GetInt32("TableId") ?? 1; 
+                }
+                <a asp-controller="Table" asp-action="HomeCustomer" asp-route-id="@tableId" lass="text-decoration-none" lass="text-decoration-none" class="home-icon">
                     <i class="fas fa-home"></i>
                 </a>
                 <div class="search-bar">

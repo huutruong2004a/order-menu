@@ -27,10 +27,17 @@
                 name: "table_display",
                 pattern: "/Table/Display/{id?}",
                 defaults: new { controller = "DisplayTable", action = "Display" });
+
             app.MapControllerRoute(
                name: "table_Dish_display",
-               pattern: "/Table/Display/{slug?}",
-               defaults: new { controller = "DishTableDetail", action = "Display" });
+               pattern: "/Table/Details/{slug?}",
+               defaults: new { controller = "DishTableDetail", action = "Details" });
+
+            app.MapControllerRoute(
+                name: "home_display_custom",
+                pattern: "/Table/HomeCustomer/{id?}",
+                defaults: new { controller = "HomeCustomer", action = "HomeCustomer" });
+
             //app.MapControllerRoute(
             //    name: "category_update",
             //    pattern: "{area:exists}/Category/Update/{id?}",

@@ -18,7 +18,7 @@ namespace Order_Menu.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult Generate(int tableId)
         {
-            string url = Url.Action("Display", "Table", new { Id = tableId }, Request.Scheme)
+            string url = Url.Action("HomeCustomer", "Table", new { Id = tableId }, Request.Scheme)
                              ?? throw new InvalidOperationException("Không tạo được URL cho bàn này");
 
             var qrGenerator = new QRCodeGenerator();
@@ -33,7 +33,7 @@ namespace Order_Menu.Areas.Admin.Controllers
         public IActionResult DownloadQR(int tableId)
         {
             // Tạo URL dẫn tới bàn cụ thể
-            string url = Url.Action("Display", "DisplayTable", new { Id = tableId }, Request.Scheme)!;
+            string url = Url.Action("HomeCustomer", "Table", new { Id = tableId }, Request.Scheme)!;
 
             var qrGenerator = new QRCodeGenerator();
             var qrData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);

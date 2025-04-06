@@ -20,16 +20,6 @@ namespace Order_Menu.Controllers.TableController
             _dishGetBySlugAsync = dishGetBySlug;
         }
 
-        //public async Task<IActionResult> Details(int id)
-        //{
-        //    var dish = await _dishGetByIdAsync.GetByIdAsync(id);
-        //    if (dish == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    return View("~/Areas/Admin/Views/Dish/DishDetails/Details.cshtml", dish);
-        //}
-
         public async Task<IActionResult> Details(string slug)
         {
             var dish = await _dishGetBySlugAsync.GetBySlugAsync(slug);
@@ -37,7 +27,7 @@ namespace Order_Menu.Controllers.TableController
             {
                 return NotFound("Món ăn không tồn tại.");
             }
-            return View(PATH + "Index.cshtml", dish);
+            return View(PATH + "Details.cshtml", dish);
         }
     }
 }
