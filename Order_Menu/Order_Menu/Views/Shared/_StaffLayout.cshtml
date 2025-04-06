@@ -1,4 +1,10 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity
+@using Order_Menu.Models
+@inject UserManager<ApplicationUser> UserManager
+@{
+    var user = await UserManager.GetUserAsync(User);
+}
+@{
     Layout = null;
 }
 
@@ -9,25 +15,40 @@
     <title>@ViewData["Title"] - Quản lý nhà hàng</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/staff-layout.css" />
+    <link rel="stylesheet" href="~/css/staff-layout.css" />   
 </head>
 <body>
     <div class="d-flex" id="wrapper">
         <!-- Sidebar -->
         <div class="border-end bg-light" id="sidebar-wrapper">
-            <div class="sidebar-heading bg-primary text-white p-3">Nhà hàng</div>
+            <div class="sidebar-heading bg-primary text-white p-3">Order-Menu</div>
             <div class="list-group list-group-flush">
                 <a asp-controller="DishCart" asp-action="AllOrders" class="list-group-item list-group-item-action">🧾 Tất cả đơn hàng</a>
                 <a asp-controller="Table" asp-action="Index" class="list-group-item list-group-item-action">🍽️ Quản lý bàn</a>
-                <a asp-controller="Dish" asp-action="Index" class="list-group-item list-group-item-action">🍜 Quản lý món ăn</a>
-                <a asp-controller="Account" asp-action="Logout" class="list-group-item list-group-item-action text-danger">🚪 Đăng xuất</a>
+                <a asp-area="Admin" asp-controller="DishIndex" asp-action="Index" class="list-group-item list-group-item-action">🍜 Quản lý món ăn</a>
+                <a asp-controller="" asp-action="Index" class="list-group-item list-group-item-action">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-square-fill" viewBox="0 0 16 16">
+                        <path d="M16 14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zm-4.5-6.5H5.707l2.147-2.146a.5.5 0 1 0-.708-.708l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 0 0 .708-.708L5.707 8.5H11.5a.5.5 0 0 0 0-1" />
+                    </svg>
+                    <i class="bi bi-arrow-left-square-fill"></i>Quay về trang chủ
+                </a>              
+                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="nav-link btn btn-link text-dark">🚪 Đăng xuất</button>
+                </form>
             </div>
         </div>
 
         <!-- Page Content -->
         <div id="page-content-wrapper" class="w-100">
-            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4">
-                <span class="navbar-brand">Xin chào, nhân viên</span>
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4">               
+                @if (user != null)
+                {
+                    <span class="navbar-brand">Xin chào, @user.Name</span>
+                }
+                else
+                {
+                    <span class="navbar-brand">Xin chào, khách</span>
+                }
             </nav>
 
             <div class="container-fluid py-4">

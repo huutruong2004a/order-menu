@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Order_Menu.Controllers
 {
     [Area("Admin")]
-    [Authorize(Roles = SD.Role_Admin)]
+    [Authorize(Roles = SD.Role_Admin + "," + SD.Role_Manager)]
     public class DishIndexController : Controller
     {
         private readonly IDishGetAllAsync _dishGetAllAsync;
