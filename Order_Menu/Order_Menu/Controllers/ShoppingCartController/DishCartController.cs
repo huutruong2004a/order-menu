@@ -257,7 +257,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
             return RedirectToAction("AllOrders");
         }
 
-        [Authorize(Roles = "Manager")]
+        [Authorize(Roles = "Manager, Admin")]
         public IActionResult RevenueReport(string filterType = "DateRange", DateTime? startDate = null, DateTime? endDate = null, int? month = null, int? year = null, int? quarter = null)
         {
             // Mặc định: Nếu không có ngày bắt đầu hoặc kết thúc, lấy 30 ngày gần nhất
@@ -339,7 +339,7 @@ namespace Order_Menu.Controllers.ShoppingCartController
             return View("~/Views/Report/RevenueReport.cshtml", reportModel);
         }
 
-        [Authorize(Roles = "Manager")] // Chỉ quản lý mới được xem chi tiết
+        [Authorize(Roles = "Manager, Admin")] // Chỉ quản lý mới được xem chi tiết
         public IActionResult ViewCompletedOrder(int id)
         {
             // Lấy thông tin đơn hàng
