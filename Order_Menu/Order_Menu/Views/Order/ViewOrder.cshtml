@@ -5,7 +5,7 @@
 <p><strong>Số bàn:</strong> @Model.TableId</p>
 <p><strong>Trạng thái:</strong> @Model.Status</p>
 <p><strong>Ghi chú:</strong> @Model.Note</p>
-<p><strong>Ngày đặt:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+<p><strong>Ngày đặt:</strong> @Model.OrderDate.AddHours(7).ToString("yyyy-MM-dd HH:mm")</p>
 
 <table class="table table-bordered">
     <thead>
