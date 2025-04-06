@@ -25,7 +25,7 @@
             <tr>
                 <td>@order.Id</td>
                 <td>@order.TableId</td>
-                <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@order.OrderDate.AddHours(7).ToString("yyyy-MM-dd HH:mm")</td>
                 <td>@order.Note</td>
                 <td>
                     @if (order.Status == "Completed")

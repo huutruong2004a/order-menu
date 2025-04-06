@@ -124,7 +124,7 @@
             {
                 <tr>
                     <td>@order.Id</td>
-                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.OrderDate.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td>
                     <td>@order.TotalAmount.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
                     <td>
                         <a asp-action="ViewCompletedOrder" asp-controller="DishCart" asp-route-id="@order.Id" class="btn btn-info btn-sm">Xem chi tiết</a>
@@ -163,7 +163,7 @@ else
                     <td>@history.Quantity</td>
                     <td>@history.UnitPrice.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
                     <td>@history.TotalAmount.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
-                    <td>@history.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@history.OrderDate.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td>
                 </tr>
             }
         </tbody>
