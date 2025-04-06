@@ -1,0 +1,209 @@
+﻿@model Order_Menu.Models.RevenueReportViewModel
+
+<h2>Báo cáo doanh thu</h2>
+
+<div class="mb-4">
+    <form asp-action="RevenueReport" method="get" class="form-inline">
+        <div class="form-group mb-2">
+            <label for="filterType" class="mr-2">Kiểu lọc:</label>
+            <select id="filterType" name="filterType" class="form-control mr-2" onchange="toggleFilterInputs()">
+                @* --- ĐÃ SỬA LỖI RZ1031 Ở ĐÂY --- *@
+                <option value="DateRange" selected="@(Model.FilterType == "DateRange")">Khoảng ngày</option>
+                <option value="Day" selected="@(Model.FilterType == "Day")">Ngày cụ thể</option>
+                <option value="Month" selected="@(Model.FilterType == "Month")">Tháng</option>
+                <option value="Year" selected="@(Model.FilterType == "Year")">Năm</option>
+                <option value="Quarter" selected="@(Model.FilterType == "Quarter")">Quý</option>
+                @* --- HẾT PHẦN SỬA --- *@
+            </select>
+        </div>
+
+        <div id="dateRangeInputs" class="form-group mb-2" style="display: @(Model.FilterType == "DateRange" ? "block" : "none");">
+            <label for="startDate" class="mr-2">Từ ngày:</label>
+            <input type="date" id="startDate" name="startDate" class="form-control mr-2" value="@(Model.StartDate != DateTime.MinValue ? Model.StartDate.ToString("yyyy-MM-dd") : "")" />
+
+            <label for="endDate" class="mr-2">Đến ngày:</label>
+            <input type="date" id="endDate" name="endDate" class="form-control mr-2" value="@(Model.EndDate != DateTime.MaxValue ? Model.EndDate.ToString("yyyy-MM-dd") : "")" />
+        </div>
+
+        <div id="dayInput" class="form-group mb-2" style="display: @(Model.FilterType == "Day" ? "block" : "none");">
+            <label for="startDate" class="mr-2">Ngày:</label> @* Giữ nguyên tên 'startDate' để Controller có thể nhận dễ dàng *@
+            <input type="date" id="startDate" name="startDate" class="form-control mr-2" value="@(Model.StartDate != DateTime.MinValue ? Model.StartDate.ToString("yyyy-MM-dd") : "")" />
+        </div>
+
+        <div id="monthInput" class="form-group mb-2" style="display: @(Model.FilterType == "Month" ? "block" : "none");">
+            <label for="month" class="mr-2">Tháng:</label>
+            <select id="month" name="month" class="form-control mr-2">
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i" selected="@(Model.Month == i)">@i</option>
+                }
+            </select>
+
+            <label for="monthYear" class="mr-2">Năm:</label> @* Đổi tên 'name' để tránh trùng với input năm khác *@
+            <select id="monthYear" name="year" class="form-control mr-2">
+                @for (int i = DateTime.Now.Year - 5; i <= DateTime.Now.Year + 5; i++)
+                {
+                    <option value="@i" selected="@(Model.Year == i)">@i</option>
+                }
+            </select>
+        </div>
+
+        <div id="yearInput" class="form-group mb-2" style="display: @(Model.FilterType == "Year" ? "block" : "none");">
+            <label for="yearOnly" class="mr-2">Năm:</label> @* Đổi tên 'id' và 'name' để tránh trùng *@
+            <select id="yearOnly" name="year" class="form-control mr-2">
+                @for (int i = DateTime.Now.Year - 5; i <= DateTime.Now.Year + 5; i++)
+                {
+                    <option value="@i" selected="@(Model.Year == i)">@i</option>
+                }
+            </select>
+        </div>
+
+        <div id="quarterInput" class="form-group mb-2" style="display: @(Model.FilterType == "Quarter" ? "block" : "none");">
+            <label for="quarter" class="mr-2">Quý:</label>
+            <select id="quarter" name="quarter" class="form-control mr-2">
+                @for (int i = 1; i <= 4; i++)
+                {
+                    <option value="@i" selected="@(Model.Quarter == i)">Quý @i</option>
+                }
+            </select>
+
+            <label for="quarterYear" class="mr-2">Năm:</label> @* Đổi tên 'id' và 'name' để tránh trùng *@
+            <select id="quarterYear" name="year" class="form-control mr-2">
+                @for (int i = DateTime.Now.Year - 5; i <= DateTime.Now.Year + 5; i++)
+                {
+                    <option value="@i" selected="@(Model.Year == i)">@i</option>
+                }
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-2">Lọc</button>
+    </form>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.FilterType)) // Kiểm tra xem có lọc không
+{
+    if (Model.FilterType == "DateRange" && Model.StartDate != DateTime.MinValue && Model.EndDate != DateTime.MaxValue)
+    {
+        <p>Thời gian: @Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")</p>
+    }
+    else if (Model.FilterType == "Day" && Model.StartDate != DateTime.MinValue)
+    {
+        <p>Ngày: @Model.StartDate.ToString("dd/MM/yyyy")</p>
+    }
+    else if (Model.FilterType == "Month" && Model.Month > 0 && Model.Year > 0)
+    {
+        <p>Tháng: @Model.Month / @Model.Year</p>
+    }
+    else if (Model.FilterType == "Year" && Model.Year > 0)
+    {
+        <p>Năm: @Model.Year</p>
+    }
+    else if (Model.FilterType == "Quarter" && Model.Quarter > 0 && Model.Year > 0)
+    {
+        <p>Quý: @Model.Quarter / @Model.Year</p>
+    }
+}
+
+
+<p>Tổng doanh thu: @Model.TotalRevenue.ToString("N0") VNĐ</p> @* Định dạng tiền tệ VNĐ *@
+
+<h3>Chi tiết đơn hàng</h3>
+@if (Model.Orders != null && Model.Orders.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã đơn hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@order.TotalAmount.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
+                    <td>
+                        <a asp-action="ViewCompletedOrder" asp-controller="DishCart" asp-route-id="@order.Id" class="btn btn-info btn-sm">Xem chi tiết</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có đơn hàng nào trong khoảng thời gian đã chọn.</p>
+}
+
+
+<h3>Chi tiết món ăn đã bán</h3>
+@if (Model.OrderHistories != null && Model.OrderHistories.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã đơn hàng</th>
+                <th>Tên món ăn</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Tổng tiền</th>
+                <th>Ngày đặt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var history in Model.OrderHistories)
+            {
+                <tr>
+                    <td>@history.OrderId</td>
+                    <td>@history.DishName</td>
+                    <td>@history.Quantity</td>
+                    <td>@history.UnitPrice.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
+                    <td>@history.TotalAmount.ToString("N0") VNĐ</td> @* Định dạng tiền tệ VNĐ *@
+                    <td>@history.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có chi tiết món ăn nào được bán trong khoảng thời gian đã chọn.</p>
+}
+
+
+@* Đặt script vào section hoặc cuối body để đảm bảo DOM sẵn sàng *@
+@section Scripts {
+    <script>
+        function toggleFilterInputs() {
+            var filterType = document.getElementById("filterType").value;
+            // Ẩn tất cả các input trước
+            document.getElementById("dateRangeInputs").style.display = "none";
+            document.getElementById("dayInput").style.display = "none";
+            document.getElementById("monthInput").style.display = "none";
+            document.getElementById("yearInput").style.display = "none";
+            document.getElementById("quarterInput").style.display = "none";
+
+            // Hiện input tương ứng
+            if (filterType === "DateRange") {
+                document.getElementById("dateRangeInputs").style.display = "block";
+            } else if (filterType === "Day") {
+                document.getElementById("dayInput").style.display = "block";
+            } else if (filterType === "Month") {
+                document.getElementById("monthInput").style.display = "block";
+            } else if (filterType === "Year") {
+                document.getElementById("yearInput").style.display = "block";
+            } else if (filterType === "Quarter") {
+                document.getElementById("quarterInput").style.display = "block";
+            }
+        }
+
+        // Gọi hàm khi trang tải lần đầu để đảm bảo trạng thái input đúng
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleFilterInputs();
+        });
+    </script>
+}

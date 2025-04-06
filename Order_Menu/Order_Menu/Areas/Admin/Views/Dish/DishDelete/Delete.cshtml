@@ -33,3 +33,9 @@ else
 {
     <p class="text-danger">Món ăn không tồn tại.</p>
 }
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
